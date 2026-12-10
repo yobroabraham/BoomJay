@@ -28,8 +28,10 @@
         <!-- Google AdSense is loaded on demand by the app only when advertising is
          enabled in src/lib/adsConfig.js. No ad scripts or cookies load when ads
          are disabled. -->
-        <script crossorigin="" src="/web.js" type="module"></script>
         <link crossorigin="" href="/home.css" rel="stylesheet"/>
+        <link href="/auth-gate.css" rel="stylesheet"/>
+        <!-- Login gate: loads the app bundle only after an account signs in. -->
+        <script src="/auth-gate.js"></script>
         <script type="module">
             if (window.self === window.top) {
                 let lastPath = "";

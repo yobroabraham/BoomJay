@@ -23144,6 +23144,7 @@ var Ih = {
     serverUrl: ``,
     appBaseUrl: Bh
 });
+window.__bbAuth && window.__bbAuth.install(X.auth);
 function Vh({}) {
     let e = xs().pathname.substring(1)
       , {data: t, isFetched: n} = go({
@@ -26212,7 +26213,7 @@ function P_({user: e, isPro: t, onCancelSubscription: n, onTabCloak: r, onMyUplo
             I.jsx)(_n, {
                 size: 16,
                 className: `text-rose-400`
-            }), `My Soundboard`, a, `text-rose-300`), o && (0,
+            }), `My Soundboard`, a, `text-rose-300`), y && b(`👥`, `Manage Accounts`, () => window.__bbAdmin && window.__bbAdmin.open()), o && (0,
             I.jsxs)(I.Fragment, {
                 children: [(0,
                 I.jsx)(`div`, {
