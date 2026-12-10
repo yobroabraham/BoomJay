@@ -1,4 +1,4 @@
-/* BoomBoard login gate + local accounts + admin panel.
+/* BoomJay login gate + local accounts + admin panel.
  *
  * Loaded before the app bundle. The app only starts once a valid account is
  * signed in, and the Base44 SDK auth calls are pointed at this local session so
@@ -17,7 +17,7 @@
       id: 'bb-jayden',
       username: 'Jayden',
       password: 'Jay123',
-      email: 'jayden@boomboard.app',
+      email: 'jayden@boomjay.app',
       role: 'admin',
       pro: true
     },
@@ -25,8 +25,9 @@
       id: 'bb-abraham',
       username: 'Abraham',
       password: 'A1033710337',
-      email: 'abraham@boomboard.app',
+      email: 'abraham@boomjay.app',
       role: 'admin',
+      owner: true,
       pro: true
     }
   ];
@@ -50,16 +51,24 @@
     return BUILTIN.concat(readAdded());
   }
 
-  function findAccount(username) {
-    var name = String(username || '').trim().toLowerCase();
+  function findAccount(identifier) {
+    var name = String(identifier || '').trim().toLowerCase();
     var all = accounts();
     for (var i = 0; i < all.length; i++) {
-      if (String(all[i].username || '').toLowerCase() === name) return all[i];
+      if (
+        String(all[i].username || '').toLowerCase() === name ||
+        String(all[i].email || '').toLowerCase() === name
+      ) {
+        return all[i];
+      }
     }
     return null;
   }
 
+  var memorySession = null;
+
   function session() {
+    if (memorySession) return memorySession;
     try {
       var user = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
       return user && user.id ? user : null;
@@ -69,11 +78,15 @@
   }
 
   function saveSession(user) {
-    localStorage.setItem(SESSION_KEY, JSON.stringify(user));
-    localStorage.setItem(TOKEN_KEY, 'bb-local-' + user.id);
+    memorySession = user;
+    try {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+      localStorage.setItem(TOKEN_KEY, 'bb-local-' + user.id);
+    } catch (e) {}
   }
 
   function clearSession() {
+    memorySession = null;
     try {
       localStorage.removeItem(SESSION_KEY);
       localStorage.removeItem(TOKEN_KEY);
@@ -82,7 +95,7 @@
 
   function login(username, password) {
     var account = findAccount(username);
-    if (!account || account.password !== password) {
+    if (!account || account.password !== String(password || '').trim()) {
       return { ok: false, error: 'Invalid username or password.' };
     }
     var user = {
@@ -116,7 +129,7 @@
       id: 'bb-user-' + slug + '-' + Date.now().toString(36),
       username: name,
       password: pass,
-      email: slug + '@boomboard.app',
+      email: slug + '@boomjay.app',
       role: 'user',
       pro: !!vip
     };
@@ -137,6 +150,26 @@
 
   function isAdmin(user) {
     return !!user && user.role === 'admin';
+  }
+
+  /* Abraham owns the site; Jayden is an admin without sound or ad powers. */
+  function isOwner(user) {
+    return !!user && user.id === 'bb-abraham';
+  }
+
+  /* Regular users keep control of their own uploads; admin powers belong to the owner. */
+  function canModifySounds(user) {
+    if (!user) return false;
+    return user.role === 'admin' ? isOwner(user) : true;
+  }
+
+  function canManageAds(user) {
+    return isOwner(user);
+  }
+
+  /* The Tab Cloak & Panic tools are owner-only, and only for these two accounts. */
+  function canUseTabCloak(user) {
+    return !!user && (user.id === 'bb-abraham' || user.id === 'bb-jayden');
   }
 
   /* Point the app's SDK auth at this local session. */
@@ -182,14 +215,27 @@
     var user = session();
     if (!user || appLoading) return;
     appLoading = true;
-    if (!localStorage.getItem(TOKEN_KEY)) {
-      localStorage.setItem(TOKEN_KEY, 'bb-local-' + user.id);
-    }
+    try {
+      if (!localStorage.getItem(TOKEN_KEY)) {
+        localStorage.setItem(TOKEN_KEY, 'bb-local-' + user.id);
+      }
+    } catch (e) {}
     var root = document.getElementById('root');
     if (root) root.innerHTML = '';
     var script = document.createElement('script');
     script.type = 'module';
     script.src = APP_SCRIPT;
+    script.onerror = function () {
+      appLoading = false;
+      var box = document.getElementById('root');
+      if (box) {
+        box.innerHTML =
+          '<div class="bb-gate"><div class="bb-gate__card">' +
+          '<div class="bb-gate__brand">BOOMJAY</div>' +
+          '<p class="bb-gate__tagline">The app could not load. Check your connection and reload the page.</p>' +
+          '</div></div>';
+      }
+    };
     document.body.appendChild(script);
     mountAdminLauncher(user);
   }
@@ -200,7 +246,7 @@
     root.innerHTML =
       '<div class="bb-gate">' +
       '  <div class="bb-gate__card">' +
-      '    <div class="bb-gate__brand">BOOMBOARD</div>' +
+      '    <div class="bb-gate__brand">BOOMJAY</div>' +
       '    <p class="bb-gate__tagline">Log in to play the sounds</p>' +
       '    <form id="bb-login-form" autocomplete="off">' +
       '      <label class="bb-gate__label" for="bb-username">Username</label>' +
@@ -210,22 +256,31 @@
       '      <div class="bb-gate__error" id="bb-login-error"></div>' +
       '      <button class="bb-gate__submit" type="submit">Log in</button>' +
       '    </form>' +
-      '    <p class="bb-gate__note">Accounts are handed out by the BoomBoard admins.</p>' +
+      '    <p class="bb-gate__note">Accounts are handed out by the BoomJay admins.</p>' +
       '  </div>' +
       '</div>';
 
     var form = document.getElementById('bb-login-form');
     var error = document.getElementById('bb-login-error');
+    var button = form.querySelector('button[type="submit"]');
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       var username = document.getElementById('bb-username').value;
       var password = document.getElementById('bb-password').value;
-      var result = login(username, password);
+      var result;
+      try {
+        result = login(username, password);
+      } catch (e) {
+        result = { ok: false, error: 'Could not sign in. Reload the page and try again.' };
+      }
       if (!result.ok) {
         error.textContent = result.error;
         error.className = 'bb-gate__error bb-gate__error--visible';
         return;
       }
+      error.className = 'bb-gate__error';
+      button.disabled = true;
+      button.textContent = 'Loading sounds…';
       loadApp();
     });
   }
@@ -352,7 +407,8 @@
     button.type = 'button';
     button.id = 'bb-admin-launch';
     button.className = 'bb-admin-launch';
-    button.innerHTML = '<span aria-hidden="true">⚙</span> Admin';
+    button.innerHTML =
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg> Admin';
     button.title = 'Manage accounts';
     button.addEventListener('click', openAdminPanel);
     document.body.appendChild(button);
@@ -366,7 +422,11 @@
       window.location.reload();
     },
     session: session,
-    accounts: accounts
+    accounts: accounts,
+    isOwner: isOwner,
+    canModifySounds: canModifySounds,
+    canManageAds: canManageAds,
+    canUseTabCloak: canUseTabCloak
   };
 
   window.__bbAdmin = {

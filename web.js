@@ -24206,7 +24206,7 @@ function n_({sound: e, owned: t, isAdmin: n, favorited: r, onToggleFavorite: i, 
                     style: {
                         background: `radial-gradient(circle at 30% 30%, ${e.color}, ${e.color}55)`
                     },
-                    children: e.emoji || `🔊`
+                    children: bbIcon(e.emoji)
                 })
             }), !s && l && (0,
             I.jsx)(`span`, {
@@ -24376,7 +24376,7 @@ function o_({sound: e}) {
         children: [(0,
         I.jsx)(`span`, {
             className: `absolute -top-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-black shadow-lg shadow-amber-500/40`,
-            children: `⭐ Sound of the Day`
+            children: [bbIcon('⭐', 10), ' Sound of the Day']
         }), (0,
         I.jsxs)(`button`, {
             type: `button`,
@@ -24420,7 +24420,7 @@ function o_({sound: e}) {
                     style: {
                         background: `radial-gradient(circle at 30% 30%, ${e.color}, ${e.color}55)`
                     },
-                    children: e.emoji || `🔊`
+                    children: bbIcon(e.emoji)
                 })
             }), !t && (0,
             I.jsx)(`span`, {
@@ -24700,8 +24700,8 @@ function l_({sounds: e, onReorder: t, user: n, isFavorite: r, toggleFavorite: i,
                 }), (0,
                 I.jsx)(n_, {
                     sound: e,
-                    owned: !!n && e.created_by_id === n.id,
-                    isAdmin: !!n && n.role === `admin`,
+                    owned: !!n && e.created_by_id === n.id && window.__bbAuth.canModifySounds(n),
+                    isAdmin: !!n && n.role === `admin` && window.__bbAuth.canModifySounds(n),
                     favorited: r(e.id),
                     onToggleFavorite: i,
                     onEdit: a,
@@ -25176,7 +25176,7 @@ function k_({open: e, onClose: t}) {
                     }), (0,
                     I.jsx)(`h3`, {
                         className: `text-lg font-bold`,
-                        children: `Your sound is uploaded! 🎉`
+                        children: ['Your sound is uploaded! ', bbIcon('🎉', 18)]
                     }), (0,
                     I.jsx)(`p`, {
                         className: `mt-1 text-sm text-muted-foreground`,
@@ -25751,7 +25751,7 @@ function M_({open: e, onClose: t, onUploaded: n, user: r}) {
                         children: i.map(e => (0,
                         I.jsxs)(`option`, {
                             value: e.name,
-                            children: [e.emoji ? `${e.emoji} ` : ``, e.name]
+                            children: e.name
                         }, e.name))
                     })]
                 }), (0,
@@ -25788,7 +25788,7 @@ function M_({open: e, onClose: t, onUploaded: n, user: r}) {
                             }), (0,
                             I.jsx)(`span`, {
                                 className: `text-xs text-emerald-400`,
-                                children: `✓ Approved — click to change`
+                                children: [bbIcon('✓', 12), ' Approved — click to change']
                             })]
                         }) : N === `checking` ? (0,
                         I.jsxs)(`div`, {
@@ -25912,7 +25912,7 @@ function M_({open: e, onClose: t, onUploaded: n, user: r}) {
                             }), (0,
                             I.jsx)(`span`, {
                                 className: `text-xs text-emerald-400`,
-                                children: `✓ Loaded — click to change`
+                                children: [bbIcon('✓', 12), ' Loaded — click to change']
                             })]
                         }) : (0,
                         I.jsxs)(`div`, {
@@ -26143,7 +26143,7 @@ function N_({open: e, onClose: t, title: n, subtitle: r}) {
         })
     })
 }
-function P_({user: e, isPro: t, onCancelSubscription: n, onTabCloak: r, onMyUploads: i, onMySoundboard: a, onReviewQueue: o, onSoundOfTheDay: s, onLogout: c, onBulkManage: l, onAdSettings: u, onImageLibrary: d, onFeedbackReview: f, onReports: p, onSendFeedback: m}) {
+function P_({user: e, tabCloakAllowed: q, onTabCloak: r, onMyUploads: i, onMySoundboard: a, onReviewQueue: o, onSoundOfTheDay: s, onLogout: c, onBulkManage: l, onAdSettings: u, onImageLibrary: d, onFeedbackReview: f, onReports: p, onSendFeedback: m}) {
     let[h,g] = (0,
     _.useState)(!1)
       , v = (0,
@@ -26213,7 +26213,7 @@ function P_({user: e, isPro: t, onCancelSubscription: n, onTabCloak: r, onMyUplo
             I.jsx)(_n, {
                 size: 16,
                 className: `text-rose-400`
-            }), `My Soundboard`, a, `text-rose-300`), y && b(`👥`, `Manage Accounts`, () => window.__bbAdmin && window.__bbAdmin.open()), o && (0,
+            }), `My Soundboard`, a, `text-rose-300`), y && b(bbIcon('👥', 16), `Manage Accounts`, () => window.__bbAdmin && window.__bbAdmin.open()), (o || q) && (0,
             I.jsxs)(I.Fragment, {
                 children: [(0,
                 I.jsx)(`div`, {
@@ -26222,34 +26222,20 @@ function P_({user: e, isPro: t, onCancelSubscription: n, onTabCloak: r, onMyUplo
                 I.jsx)(`p`, {
                     className: `px-4 pt-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground`,
                     children: `Owner`
-                }), b((0,
+                }), o && b((0,
                 I.jsx)(nn, {
                     size: 16,
                     className: `text-amber-400`
-                }), `Review Queue`, o, `text-amber-300`), b((0,
+                }), `Review Queue`, o, `text-amber-300`), o && b((0,
                 I.jsx)(er, {
                     size: 16,
                     className: `fill-current text-amber-400`
-                }), `Sound of the Day`, s, `text-amber-300`)]
-            }), t && n && (0,
-            I.jsxs)(I.Fragment, {
-                children: [(0,
-                I.jsx)(`div`, {
-                    className: `my-1 border-t border-white/10`
-                }), (0,
-                I.jsx)(`p`, {
-                    className: `px-4 pt-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground`,
-                    children: `PRO`
-                }), b((0,
-                I.jsx)(an, {
+                }), `Sound of the Day`, s, `text-amber-300`), q && b((0,
+                I.jsx)(un, {
                     size: 16,
-                    className: `text-yellow-400`
-                }), `Cancel Subscription`, n, `text-yellow-300/90`)]
-            }), b((0,
-            I.jsx)(un, {
-                size: 16,
-                className: `text-purple-400`
-            }), `Tab Cloak & Panic`, r, `text-purple-300`), y && (0,
+                    className: `text-purple-400`
+                }), `Tab Cloak & Panic`, r, `text-purple-300`)]
+            }), y && (0,
             I.jsxs)(I.Fragment, {
                 children: [(0,
                 I.jsx)(`div`, {
@@ -26258,11 +26244,11 @@ function P_({user: e, isPro: t, onCancelSubscription: n, onTabCloak: r, onMyUplo
                 I.jsx)(`p`, {
                     className: `px-4 pt-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground`,
                     children: `Admin`
-                }), b((0,
+                }), window.__bbAuth.canModifySounds(e) && b((0,
                 I.jsx)(Zn, {
                     size: 16,
                     className: `text-cyan-400`
-                }), `Bulk Manage`, l), b((0,
+                }), `Bulk Manage`, l), window.__bbAuth.canManageAds(e) && b((0,
                 I.jsx)(Kn, {
                     size: 16,
                     className: `text-cyan-400`
@@ -26274,7 +26260,7 @@ function P_({user: e, isPro: t, onCancelSubscription: n, onTabCloak: r, onMyUplo
                 I.jsx)(An, {
                     size: 16,
                     className: `text-cyan-400`
-                }), `Feedback Review`, f), b((0,
+                }), `Feedback Review`, f), window.__bbAuth.canModifySounds(e) && b((0,
                 I.jsx)(pn, {
                     size: 16,
                     className: `text-red-400`
@@ -26390,7 +26376,7 @@ function F_({open: e, onClose: t, user: n, onChanged: r}) {
                     children: [(0,
                     I.jsx)(`div`, {
                         className: `mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/5 text-2xl`,
-                        children: `🎵`
+                        children: bbIcon('🎵', 20)
                     }), (0,
                     I.jsx)(`p`, {
                         className: `font-semibold`,
@@ -26409,7 +26395,7 @@ function F_({open: e, onClose: t, user: n, onChanged: r}) {
                         children: [(0,
                         I.jsx)(`span`, {
                             className: `text-3xl`,
-                            children: e.emoji || x_[e.category] || `🔊`
+                            children: bbIcon(e.emoji || x_[e.category])
                         }), (0,
                         I.jsx)(`span`, {
                             className: `line-clamp-2 px-1 text-center text-xs font-semibold`,
@@ -26425,7 +26411,7 @@ function F_({open: e, onClose: t, user: n, onChanged: r}) {
                                 size: 28,
                                 className: `fill-current text-white`
                             })
-                        }), (0,
+                        }), window.__bbAuth.canModifySounds(n) && (0,
                         I.jsx)(`button`, {
                             type: `button`,
                             onClick: () => u(e.id),
@@ -26593,7 +26579,7 @@ function I_({open: e, onClose: t, onChanged: n}) {
                             }) : (0,
                             I.jsx)(`div`, {
                                 className: `flex h-full w-full items-center justify-center text-2xl`,
-                                children: e.emoji || `🔊`
+                                children: bbIcon(e.emoji)
                             }), (0,
                             I.jsx)(`span`, {
                                 className: `absolute inset-0 flex items-center justify-center bg-black/45`,
@@ -26795,10 +26781,10 @@ function U_({user: e, onStreakUpdate: t}) {
                 });
                 t?.(c),
                 r(s ? {
-                    title: `🔥 Streak started!`,
+                    title: `Streak started!`,
                     description: `You're on a 1-day streak. Come back tomorrow to keep it going!`
                 } : {
-                    title: `🔥 ${i}-day streak!`,
+                    title: `${i}-day streak!`,
                     description: a ? `Nice! Come back tomorrow to keep it going.` : `You already checked in today.`
                 })
             } catch {
@@ -27100,7 +27086,7 @@ function q_({open: e, sound: t, onClose: n, onSaved: r}) {
       , {toast: ae} = ee();
     if ((0,
     _.useEffect)( () => {
-        X.auth.me().then(e => re((e?.email || ``).toLowerCase() === `jasonfeffel078@gmail.com`)).catch( () => re(!1))
+        X.auth.me().then(e => re(window.__bbAuth.isOwner(e))).catch( () => re(!1))
     }
     , []),
     (0,
@@ -27254,7 +27240,7 @@ function q_({open: e, sound: t, onClose: n, onSaved: r}) {
                         children: i.map(e => (0,
                         I.jsxs)(`option`, {
                             value: e.name,
-                            children: [e.emoji ? `${e.emoji} ` : ``, e.name]
+                            children: e.name
                         }, e.name))
                     })]
                 }), (0,
@@ -27266,12 +27252,17 @@ function q_({open: e, sound: t, onClose: n, onSaved: r}) {
                         children: [(0,
                         I.jsx)(`label`, {
                             className: `text-sm font-semibold`,
-                            children: `Icon emoji`
+                            children: `Icon`
                         }), (0,
-                        I.jsx)(`input`, {
-                            value: h,
-                            onChange: e => g(e.target.value.slice(0, 4)),
-                            className: `h-11 w-full rounded-lg border border-white/10 bg-white/5 px-3 text-center text-lg outline-none focus:border-cyan-400/60`
+                        I.jsx)(`div`, {
+                            className: `flex flex-wrap items-center gap-1 rounded-lg border border-white/10 bg-white/5 p-1.5`,
+                            children: BB_ICON_CHOICES.map(e => (0,
+                            I.jsx)(`button`, {
+                                type: `button`,
+                                onClick: () => g(e),
+                                className: `flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${h === e ? `border-cyan-400/60 bg-cyan-400/15 text-cyan-300` : `border-transparent text-muted-foreground hover:bg-white/10`}`,
+                                children: bbIcon(e, 16)
+                            }, e))
                         })]
                     }), (0,
                     I.jsxs)(`div`, {
@@ -27329,7 +27320,7 @@ function q_({open: e, sound: t, onClose: n, onSaved: r}) {
                             }), (0,
                             I.jsx)(`span`, {
                                 className: `text-xs text-emerald-400`,
-                                children: `✓ Approved — click to change`
+                                children: [bbIcon('✓', 12), ' Approved — click to change']
                             })]
                         }) : b === `checking` ? (0,
                         I.jsxs)(`div`, {
@@ -27837,7 +27828,7 @@ function J_({open: e, onClose: t, onChanged: n}) {
                         }), (0,
                         I.jsx)(`span`, {
                             className: `text-xl`,
-                            children: e.emoji || r.find(t => t.name === e.category)?.emoji || `🔊`
+                            children: bbIcon(e.emoji || r.find(t => t.name === e.category)?.emoji)
                         }), (0,
                         I.jsxs)(`div`, {
                             className: `min-w-0 flex-1`,
@@ -28933,7 +28924,7 @@ function Rv() {
                 className: `flex shrink-0 items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${e === t.id ? `border-cyan-400 bg-cyan-400 font-bold text-slate-900` : `border-transparent bg-slate-900/70 text-white text-outline hover:bg-slate-900`}`,
                 children: [(0,
                 I.jsx)(`span`, {
-                    children: t.emoji
+                    children: bbIcon(t.emoji)
                 }), r]
             }, t.id)
         }
@@ -29131,7 +29122,7 @@ function Bv({open: e, onClose: t, settings: n, onChanged: r}) {
                                 }) : (0,
                                 I.jsx)(`span`, {
                                     className: `flex h-full w-full items-center justify-center text-xl`,
-                                    children: e.emoji || `🔊`
+                                    children: bbIcon(e.emoji)
                                 }), (0,
                                 I.jsx)(`span`, {
                                     className: `absolute inset-0 flex items-center justify-center bg-black/45`,
@@ -29246,7 +29237,7 @@ function Vv({open: e, onClose: t, sounds: n, favorites: r, onPlaySound: i}) {
                                 style: {
                                     background: `radial-gradient(circle, ${e.color}, ${e.color}55)`
                                 },
-                                children: e.emoji || `🔊`
+                                children: bbIcon(e.emoji)
                             })
                         }), (0,
                         I.jsx)(`span`, {
@@ -29351,7 +29342,7 @@ function Yv({open: e, onClose: t, onActivate: n, onRestore: r}) {
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-1 text-sm text-muted-foreground`,
-                    children: `Unlock the full BoomBoard experience.`
+                    children: `Unlock the full BoomJay experience.`
                 })]
             }), (0,
             I.jsxs)(`div`, {
@@ -29445,7 +29436,7 @@ function Xv({isPro: e, onUpgrade: t}) {
                 }), (0,
                 I.jsx)(`span`, {
                     className: `font-semibold`,
-                    children: `Boomboard PRO`
+                    children: `BoomJay PRO`
                 }), (0,
                 I.jsx)(`span`, {
                     className: `hidden truncate text-muted-foreground sm:inline`,
@@ -29557,7 +29548,7 @@ function Zv({open: e, onClose: t, sounds: n}) {
                 children: [(0,
                 I.jsx)(`h2`, {
                     className: `text-lg font-bold`,
-                    children: `🔊 Sound Mixer`
+                    children: [bbIcon('🔊', 18), ' Sound Mixer']
                 }), (0,
                 I.jsx)(`button`, {
                     type: `button`,
@@ -29595,7 +29586,7 @@ function Zv({open: e, onClose: t, sounds: n}) {
                                 style: {
                                     background: `radial-gradient(circle, ${e.color}, ${e.color}55)`
                                 },
-                                children: e.emoji || `🔊`
+                                children: bbIcon(e.emoji)
                             })
                         }), (0,
                         I.jsx)(`span`, {
@@ -29627,7 +29618,7 @@ function Zv({open: e, onClose: t, sounds: n}) {
                             type: `button`,
                             onClick: () => g(e),
                             className: `rounded-full px-2 text-xs text-muted-foreground hover:text-red-400`,
-                            children: `✕`
+                            children: bbIcon('✕', 14)
                         })]
                     }, e.id))
                 }), (0,
@@ -29660,7 +29651,7 @@ function Zv({open: e, onClose: t, sounds: n}) {
                                 children: [(0,
                                 I.jsx)(`span`, {
                                     className: `text-xl`,
-                                    children: e.emoji || `🔊`
+                                    children: bbIcon(e.emoji)
                                 }), (0,
                                 I.jsx)(`span`, {
                                     className: `line-clamp-1 w-full text-center text-[10px]`,
@@ -29744,7 +29735,7 @@ function Qv({open: e, onClose: t, sounds: n, onPlaySound: r}) {
                 children: [(0,
                 I.jsx)(`h2`, {
                     className: `text-lg font-bold`,
-                    children: `🎡 Randomizer Roulette`
+                    children: [bbIcon('🎡', 18), ' Randomizer Roulette']
                 }), (0,
                 I.jsx)(`button`, {
                     type: `button`,
@@ -29764,7 +29755,7 @@ function Qv({open: e, onClose: t, sounds: n, onPlaySound: r}) {
                     children: [(0,
                     I.jsx)(`span`, {
                         className: `absolute left-1/2 top-[-6px] z-10 -translate-x-1/2 text-2xl`,
-                        children: `🔽`
+                        children: bbIcon('🔽', 22)
                     }), (0,
                     I.jsx)(`div`, {
                         className: `h-full w-full rounded-full border-4 border-white/20`,
@@ -29801,7 +29792,7 @@ function Qv({open: e, onClose: t, sounds: n, onPlaySound: r}) {
                                         style: {
                                             background: `radial-gradient(circle at 30% 30%, ${e.color || `#6366f1`}, ${e.color || `#6366f1`}55)`
                                         },
-                                        children: e.emoji || `🔊`
+                                        children: bbIcon(e.emoji)
                                     })
                                 }), (0,
                                 I.jsx)(`span`, {
@@ -29825,7 +29816,7 @@ function Qv({open: e, onClose: t, sounds: n, onPlaySound: r}) {
                         }) : (0,
                         I.jsx)(`span`, {
                             className: `flex h-full w-full items-center justify-center text-xs`,
-                            children: o.emoji || `🔊`
+                            children: bbIcon(o.emoji)
                         })
                     }), (0,
                     I.jsxs)(`span`, {
@@ -29946,7 +29937,7 @@ function $v({open: e, onClose: t, sounds: n, favorites: r, onPlaySound: i}) {
                                     style: {
                                         background: `radial-gradient(circle, ${e.color}, ${e.color}55)`
                                     },
-                                    children: e.emoji || `🔊`
+                                    children: bbIcon(e.emoji)
                                 })
                             }), (0,
                             I.jsx)(`span`, {
@@ -30050,7 +30041,7 @@ function ty({open: e, onClose: t, sounds: n, onPlaySound: r}) {
                                     style: {
                                         background: `radial-gradient(circle, ${e.color}, ${e.color}55)`
                                     },
-                                    children: e.emoji || `🔊`
+                                    children: bbIcon(e.emoji)
                                 })
                             }), (0,
                             I.jsx)(`span`, {
@@ -30260,7 +30251,7 @@ function py({title: e, description: t, url: n, image: r, type: i=`website`, json
     e && (uy(`property`, `og:title`, e),
     uy(`name`, `twitter:title`, e)),
     uy(`property`, `og:type`, i),
-    uy(`property`, `og:site_name`, `BoomBoard`),
+    uy(`property`, `og:site_name`, `BoomJay`),
     uy(`name`, `twitter:card`, r ? `summary_large_image` : `summary`),
     r && (uy(`property`, `og:image`, r),
     uy(`name`, `twitter:image`, r)),
@@ -30662,7 +30653,7 @@ function Iy({sounds: e}) {
                     children: [(0,
                     I.jsx)(`span`, {
                         className: `text-lg`,
-                        children: e.emoji || `🔊`
+                        children: bbIcon(e.emoji)
                     }), (0,
                     I.jsx)(`span`, {
                         className: `line-clamp-1`,
@@ -30780,7 +30771,7 @@ function Ly({sounds: e}) {
                 className: `flex h-24 flex-col items-center justify-center rounded-xl border text-2xl transition disabled:opacity-60 ${u === e.id ? `scale-95 border-cyan-400 bg-cyan-400/30` : `border-white/10 bg-white/5 hover:bg-white/10`}`,
                 children: [(0,
                 I.jsx)(`span`, {
-                    children: e.emoji || `🔊`
+                    children: bbIcon(e.emoji)
                 }), (0,
                 I.jsx)(`span`, {
                     className: `mt-1 line-clamp-1 text-[10px] text-muted-foreground`,
@@ -30915,7 +30906,7 @@ function Ry({sounds: e}) {
         }), t === `result` && r !== null && (0,
         I.jsx)(`p`, {
             className: `text-center text-xs text-muted-foreground`,
-            children: r < 250 ? `Lightning fast ⚡` : r < 400 ? `Great reflexes!` : `Keep practicing!`
+            children: r < 250 ? ['Lightning fast ', bbIcon('⚡', 14)] : r < 400 ? `Great reflexes!` : `Keep practicing!`
         })]
     })
 }
@@ -31032,7 +31023,7 @@ function By({sounds: e, onPlaySound: t}) {
                         style: {
                             background: `radial-gradient(circle, ${e.color}, ${e.color}55)`
                         },
-                        children: e.emoji || `🔊`
+                        children: bbIcon(e.emoji)
                     })
                 }, e.id))
             })]
@@ -31045,7 +31036,7 @@ function By({sounds: e, onPlaySound: t}) {
             }), (0,
             I.jsx)(`p`, {
                 className: `text-xl font-extrabold`,
-                children: n === `won` ? `You found it! 🎉` : u === `timeout` ? `Out of time!` : `Wrong answer!`
+                children: n === `won` ? ['You found it! ', bbIcon('🎉', 16)] : u === `timeout` ? `Out of time!` : `Wrong answer!`
             }), (0,
             I.jsxs)(`p`, {
                 className: `text-sm text-muted-foreground`,
@@ -31245,7 +31236,7 @@ function Wy({open: e, onClose: t, sounds: n, onPlaySound: r, showFooterAd: i=!0}
                     children: [(0,
                     I.jsx)(`span`, {
                         className: `mr-1`,
-                        children: e.emoji
+                        children: bbIcon(e.emoji)
                     }), e.label]
                 }, e.id))
             }), (0,
@@ -31293,15 +31284,15 @@ function Gy() {
             children: [(0,
             I.jsx)(`h2`, {
                 className: `text-lg font-bold`,
-                children: `About BoomBoard`
+                children: `About BoomJay`
             }), (0,
             I.jsxs)(`p`, {
                 className: `mt-2 text-sm leading-relaxed text-muted-foreground`,
-                children: [`BoomBoard is a free community soundboard. Tap any tile to instantly play meme sounds, gaming stingers, and reaction clips — or search and filter by category to find exactly the clip you need. Sign in to upload your own audio, save favorites, track your streak, and play mini-games built around the clips. Every upload is reviewed before it goes live.`, ` `, (0,
+                children: [`BoomJay is a free community soundboard. Tap any tile to instantly play meme sounds, gaming stingers, and reaction clips — or search and filter by category to find exactly the clip you need. Sign in to upload your own audio, save favorites, track your streak, and play mini-games built around the clips. Every upload is reviewed before it goes live.`, ` `, (0,
                 I.jsx)(G, {
                     to: `/about`,
                     className: `text-primary underline`,
-                    children: `Learn more about BoomBoard`
+                    children: `Learn more about BoomJay`
                 }), `.`]
             }), (0,
             I.jsx)(`h3`, {
@@ -31404,7 +31395,7 @@ function Gy() {
         }), (0,
         I.jsxs)(`p`, {
             className: `mt-3 text-center text-xs text-white text-outline`,
-            children: [`© `, new Date().getFullYear(), ` BoomBoard. All rights reserved.`]
+            children: [`© `, new Date().getFullYear(), ` BoomJay. All rights reserved.`]
         })]
     })
 }
@@ -31438,7 +31429,7 @@ function qy() {
                 children: [(0,
                 I.jsx)(`h2`, {
                     className: `text-base font-extrabold text-white text-outline sm:text-lg`,
-                    children: `How BoomBoard works`
+                    children: `How BoomJay works`
                 }), (0,
                 I.jsx)(`p`, {
                     className: `text-xs text-white/70`,
@@ -31539,8 +31530,8 @@ function Yy() {
     }
     , []),
     hy({
-        title: `BoomBoard — Free Soundboard of Meme, Gaming & Reaction Sounds`,
-        description: `BoomBoard is a free community soundboard with instant playback. Play meme sounds, gaming stingers, reaction clips, and sound effects, search by category, save favorites, and upload your own audio.`,
+        title: `BoomJay — Free Soundboard of Meme, Gaming & Reaction Sounds`,
+        description: `BoomJay is a free community soundboard with instant playback. Play meme sounds, gaming stingers, reaction clips, and sound effects, search by category, save favorites, and upload your own audio.`,
         url: window.location.href
     });
     let[p,m] = (0,
@@ -31596,7 +31587,7 @@ function Yy() {
     _.useState)(!1)
       , {toast: Te} = ee()
       , {isPro: Ee, owner: De, activatePro: Oe, deactivatePro: ke, restorePro: Ae, checkCheckoutReturn: je} = ny(b)
-      , Me = b?.email === `jasonfeffel078@gmail.com`;
+      , Me = window.__bbAuth.isOwner(b);
     (0,
     _.useEffect)( () => {
         Ny()
@@ -31812,7 +31803,7 @@ function Yy() {
                     children: (0,
                     I.jsx)(`span`, {
                         className: `text-2xl font-black tracking-wider bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-500 bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(34,211,238,0.5)]`,
-                        children: `BOOMBOARD`
+                        children: `BOOMJAY`
                     })
                 }), (0,
                 I.jsxs)(`div`, {
@@ -31827,7 +31818,7 @@ function Yy() {
                         onClick: () => ge(!0),
                         className: `flex items-center gap-1.5 rounded-full border border-purple-400/30 bg-purple-400/10 px-3 py-2 text-sm font-semibold text-purple-300 transition-colors hover:bg-purple-400/20`,
                         title: `Mini-Games`,
-                        children: [`🎮`, (0,
+                        children: [bbIcon('🎮', 16), (0,
                         I.jsx)(`span`, {
                             className: `hidden lg:inline`,
                             children: `Games`
@@ -31847,22 +31838,6 @@ function Yy() {
                             children: `PRO`
                         })]
                     }), (0,
-                    I.jsxs)(`a`, {
-                        href: Gv,
-                        target: `_blank`,
-                        rel: `noopener noreferrer`,
-                        className: `flex items-center gap-1.5 rounded-full border border-pink-400/30 bg-pink-500/10 px-3 py-2 text-sm font-semibold text-pink-300 transition-colors hover:bg-pink-500/20`,
-                        title: `Support BoomBoard`,
-                        children: [(0,
-                        I.jsx)(_n, {
-                            size: 16,
-                            className: `fill-current`
-                        }), (0,
-                        I.jsx)(`span`, {
-                            className: `hidden sm:inline`,
-                            children: `Donate`
-                        })]
-                    }), (0,
                     I.jsxs)(`button`, {
                         type: `button`,
                         onClick: Ie,
@@ -31880,8 +31855,7 @@ function Yy() {
                     I.jsx)(L_, {}), b ? (0,
                     I.jsx)(P_, {
                         user: b,
-                        isPro: Ee,
-                        onCancelSubscription: Ee && !De ? Pe : void 0,
+                        tabCloakAllowed: window.__bbAuth.canUseTabCloak(b),
                         onMyUploads: () => y(!0),
                         onMySoundboard: () => Se(!0),
                         onReviewQueue: Me ? () => ve(!0) : void 0,
@@ -31902,7 +31876,7 @@ function Yy() {
                             onClick: () => P(!0),
                             title: `Send feedback`,
                             className: `rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold backdrop-blur-xl transition-colors hover:bg-white/10`,
-                            children: `💬`
+                            children: bbIcon('💬', 18)
                         }), (0,
                         I.jsx)(`button`, {
                             type: `button`,
@@ -32016,7 +31990,7 @@ function Yy() {
                 children: [(0,
                 I.jsx)(`div`, {
                     className: `mb-3 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-3xl backdrop-blur-xl`,
-                    children: `🔍`
+                    children: bbIcon('🔍', 26)
                 }), (0,
                 I.jsx)(`p`, {
                     className: `font-semibold text-white text-outline`,
@@ -32060,8 +32034,8 @@ function Yy() {
                 }, e.key) : e.type === `sound` ? (0,
                 I.jsx)(n_, {
                     sound: e.sound,
-                    owned: !!b && e.sound.created_by_id === b.id,
-                    isAdmin: !!b && b.role === `admin`,
+                    owned: !!b && e.sound.created_by_id === b.id && window.__bbAuth.canModifySounds(b),
+                    isAdmin: !!b && b.role === `admin` && window.__bbAuth.canModifySounds(b),
                     favorited: w(e.sound.id),
                     onToggleFavorite: C,
                     onEdit: e => E(e),
@@ -32208,7 +32182,7 @@ function Xy(e, t) {
         return ``;
     let n = e.category || `Sound Effects`
       , r = t ? ` Uploaded by ${t}.` : ``;
-    return `Play the "${e.title}" ${n.toLowerCase()} sound effect on BoomBoard, the free community soundboard.${r} Preview it instantly with zero lag, remix it with built-in voice effects, favorite it for quick access, and share the clip link with friends. BoomBoard hosts meme sounds, gaming stingers, reaction clips, and trending audio — all community-submitted and permission-cleared.`
+    return `Play the "${e.title}" ${n.toLowerCase()} sound effect on BoomJay, the free community soundboard.${r} Preview it instantly with zero lag, remix it with built-in voice effects, favorite it for quick access, and share the clip link with friends. BoomJay hosts meme sounds, gaming stingers, reaction clips, and trending audio — all community-submitted and permission-cleared.`
 }
 function Zy(e, t, n, r) {
     return e ? {
@@ -32227,7 +32201,7 @@ function Zy(e, t, n, r) {
         } : void 0,
         publisher: {
             "@type": `Organization`,
-            name: `BoomBoard`
+            name: `BoomJay`
         }
     } : null
 }
@@ -32240,11 +32214,11 @@ function Qy(e, t) {
         datePublished: e.created_date,
         author: {
             "@type": `Person`,
-            name: e.author || `BoomBoard Editorial`
+            name: e.author || `BoomJay Editorial`
         },
         publisher: {
             "@type": `Organization`,
-            name: `BoomBoard`
+            name: `BoomJay`
         },
         mainEntityOfPage: t,
         image: e.image_url || void 0
@@ -32254,7 +32228,7 @@ function $y({status: e, variant: t=`full`}) {
     return e === `reviewed` ? t === `compact` ? (0,
     I.jsx)(`span`, {
         className: `absolute bottom-0 left-1/2 z-10 flex h-4 w-4 -translate-x-1/2 translate-y-1/2 items-center justify-center rounded-full bg-emerald-500 text-white ring-2 ring-[#0a0f1a]`,
-        title: `Rights Reviewed — Reviewed by BoomBoard for publishing rights.`,
+        title: `Rights Reviewed — Reviewed by BoomJay for publishing rights.`,
         "aria-label": `Rights Reviewed`,
         children: (0,
         I.jsx)(Yn, {
@@ -32273,11 +32247,11 @@ function $y({status: e, variant: t=`full`}) {
             children: [(0,
             I.jsx)(`p`, {
                 className: `text-sm font-bold text-emerald-300`,
-                children: `✓ Rights Reviewed`
+                children: [bbIcon('✓', 14), ' Rights Reviewed']
             }), (0,
             I.jsx)(`p`, {
                 className: `text-xs text-emerald-200/80`,
-                children: `This sound has been reviewed by BoomBoard for publishing rights.`
+                children: `This sound has been reviewed by BoomJay for publishing rights.`
             })]
         })]
     }) : null
@@ -32482,11 +32456,7 @@ function sb({soundId: e, user: t, onRequireAuth: n}) {
                     onClick: () => S(e),
                     className: `flex items-center gap-2 rounded-full border px-4 py-2 transition-colors ${n ? `border-cyan-400/60 bg-cyan-400/15` : `border-white/10 bg-white/5 hover:bg-white/10`}`,
                     title: n ? `Remove your reaction` : `React`,
-                    children: [(0,
-                    I.jsx)(`span`, {
-                        className: `text-xl`,
-                        children: e
-                    }), (0,
+                    children: [bbIcon(e, 20), (0,
                     I.jsx)(`span`, {
                         className: `text-sm font-semibold text-muted-foreground`,
                         children: l[e] || 0
@@ -33010,7 +32980,7 @@ function vb() {
         if (navigator.share)
             try {
                 await navigator.share({
-                    title: n?.title || `BoomBoard Sound`,
+                    title: n?.title || `BoomJay Sound`,
                     url: e
                 })
             } catch {}
@@ -33035,9 +33005,9 @@ function vb() {
         v(!0)
     }
       , z = window.location.href
-      , re = n ? Xy(n, o) : `BoomBoard sound effect page with instant playback, voice effects, and sharing.`;
+      , re = n ? Xy(n, o) : `BoomJay sound effect page with instant playback, voice effects, and sharing.`;
     if (hy({
-        title: n ? `${n.title} — Sound Effect & Meme Clip | BoomBoard` : `BoomBoard Sound`,
+        title: n ? `${n.title} — Sound Effect & Meme Clip | BoomJay` : `BoomJay Sound`,
         description: re,
         url: z,
         image: n?.image_url,
@@ -33061,7 +33031,7 @@ function vb() {
             children: [(0,
             I.jsx)(`div`, {
                 className: `flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-3xl backdrop-blur-xl`,
-                children: `🔇`
+                children: bbIcon('🔇', 30)
             }), (0,
             I.jsx)(`p`, {
                 className: `text-lg font-semibold`,
@@ -33131,7 +33101,7 @@ function vb() {
                         style: {
                             background: `radial-gradient(circle at 30% 30%, ${n.color}, ${n.color}55)`
                         },
-                        children: n.emoji || `🔊`
+                        children: bbIcon(n.emoji)
                     })
                 }), (0,
                 I.jsx)(`span`, {
@@ -33164,7 +33134,7 @@ function vb() {
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-3 text-sm text-muted-foreground`,
-                    children: o ? `Uploaded by ${o}` : `Uploaded by the BoomBoard community`
+                    children: o ? `Uploaded by ${o}` : `Uploaded by the BoomJay community`
                 }), n.created_date && (0,
                 I.jsxs)(`p`, {
                     className: `mt-1 text-xs text-muted-foreground`,
@@ -33187,7 +33157,7 @@ function vb() {
                         className: `flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors ${u === e.id ? `border-cyan-400 bg-cyan-400 font-bold text-slate-900` : `border-transparent bg-slate-900/70 text-white hover:bg-slate-900`}`,
                         children: [(0,
                         I.jsx)(`span`, {
-                            children: e.emoji
+                            children: bbIcon(e.emoji)
                         }), e.label]
                     }, e.id))
                 })]
@@ -33297,7 +33267,7 @@ function vb() {
                         className: `mt-3 flex flex-wrap gap-2`,
                         children: [(0,
                         I.jsxs)(`a`, {
-                            href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(`Check out the "${n.title}" sound on BoomBoard`)}&url=${encodeURIComponent(z)}`,
+                            href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(`Check out the "${n.title}" sound on BoomJay`)}&url=${encodeURIComponent(z)}`,
                             target: `_blank`,
                             rel: `noopener noreferrer`,
                             className: `flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold transition-colors hover:bg-white/10`,
@@ -33317,7 +33287,7 @@ function vb() {
                             }), ` Facebook`]
                         }), (0,
                         I.jsxs)(`a`, {
-                            href: `https://www.reddit.com/submit?url=${encodeURIComponent(z)}&title=${encodeURIComponent(`"${n.title}" sound on BoomBoard`)}`,
+                            href: `https://www.reddit.com/submit?url=${encodeURIComponent(z)}&title=${encodeURIComponent(`"${n.title}" sound on BoomJay`)}`,
                             target: `_blank`,
                             rel: `noopener noreferrer`,
                             className: `flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold transition-colors hover:bg-white/10`,
@@ -33378,7 +33348,7 @@ function vb() {
                                 src: e.image_url,
                                 fittingType: `fill`,
                                 className: `h-full w-full`
-                            }) : e.emoji || `🔊`
+                            }) : bbIcon(e.emoji)
                         }), (0,
                         I.jsx)(`span`, {
                             className: `min-w-0 flex-1`,
@@ -34656,8 +34626,8 @@ function Xb() {
 }
 function Zb() {
     return hy({
-        title: `Privacy Policy — BoomBoard`,
-        description: `How BoomBoard collects, uses, and protects your information: accounts, uploads, cookies, analytics, advertising (including Google), third-party services, and your choices.`,
+        title: `Privacy Policy — BoomJay`,
+        description: `How BoomJay collects, uses, and protects your information: accounts, uploads, cookies, analytics, advertising (including Google), third-party services, and your choices.`,
         url: window.location.href
     }),
     (0,
@@ -34670,7 +34640,7 @@ function Zb() {
             children: [(0,
             I.jsx)(Zt, {
                 size: 16
-            }), ` Back to BoomBoard`]
+            }), ` Back to BoomJay`]
         }), (0,
         I.jsx)(`h1`, {
             className: `text-3xl font-extrabold`,
@@ -34684,7 +34654,7 @@ function Zb() {
             className: `mt-6 space-y-6 text-sm leading-relaxed text-muted-foreground`,
             children: [(0,
             I.jsx)(`p`, {
-                children: `This Privacy Policy explains what information BoomBoard (“we”, “us”) collects when you use the BoomBoard web application, how we use it, and the choices you have. We try to collect only what is needed to run the soundboard and keep it safe.`
+                children: `This Privacy Policy explains what information BoomJay (“we”, “us”) collects when you use the BoomJay web application, how we use it, and the choices you have. We try to collect only what is needed to run the soundboard and keep it safe.`
             }), (0,
             I.jsxs)(`section`, {
                 children: [(0,
@@ -34737,7 +34707,7 @@ function Zb() {
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-2`,
-                    children: `BoomBoard uses cookies and similar technologies for essential functions (such as keeping you signed in) and, when advertising is enabled, to support ad delivery. You can clear or block cookies in your browser settings; some features may not work correctly if you block essential cookies.`
+                    children: `BoomJay uses cookies and similar technologies for essential functions (such as keeping you signed in) and, when advertising is enabled, to support ad delivery. You can clear or block cookies in your browser settings; some features may not work correctly if you block essential cookies.`
                 })]
             }), (0,
             I.jsxs)(`section`, {
@@ -34759,14 +34729,14 @@ function Zb() {
                 }), (0,
                 I.jsxs)(`p`, {
                     className: `mt-2`,
-                    children: [`When advertising is enabled, BoomBoard may display ads through Google AdSense or another advertising partner. Google and its partners may use cookies to serve ads based on your visits to this and other websites. You can review or manage personalized advertising in Google’s Ads Settings and learn more at`, ` `, (0,
+                    children: [`When advertising is enabled, BoomJay may display ads through Google AdSense or another advertising partner. Google and its partners may use cookies to serve ads based on your visits to this and other websites. You can review or manage personalized advertising in Google’s Ads Settings and learn more at`, ` `, (0,
                     I.jsx)(`a`, {
                         href: `https://www.google.com/policies/technologies/ads/`,
                         target: `_blank`,
                         rel: `noopener noreferrer`,
                         className: `text-primary underline`,
                         children: `Google’s advertising policies`
-                    }), `. Advertising on BoomBoard can be turned off globally or on specific pages through our internal advertising controls; when it is off, no advertising scripts or advertising cookies are loaded.`]
+                    }), `. Advertising on BoomJay can be turned off globally or on specific pages through our internal advertising controls; when it is off, no advertising scripts or advertising cookies are loaded.`]
                 })]
             }), (0,
             I.jsxs)(`section`, {
@@ -34851,7 +34821,7 @@ function Zb() {
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-2`,
-                    children: `BoomBoard is intended for a general audience and is not directed to children under 13. We do not knowingly collect personal information from children. If you believe a child has provided us information, contact us and we will delete it.`
+                    children: `BoomJay is intended for a general audience and is not directed to children under 13. We do not knowingly collect personal information from children. If you believe a child has provided us information, contact us and we will delete it.`
                 })]
             }), (0,
             I.jsxs)(`section`, {
@@ -34883,7 +34853,7 @@ function Zb() {
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-2`,
-                    children: `We may update this Privacy Policy from time to time. The “Last updated” date above reflects the most recent revision. Continued use of BoomBoard after changes constitutes acceptance of the updated policy.`
+                    children: `We may update this Privacy Policy from time to time. The “Last updated” date above reflects the most recent revision. Continued use of BoomJay after changes constitutes acceptance of the updated policy.`
                 })]
             })]
         })]
@@ -34891,8 +34861,8 @@ function Zb() {
 }
 function Qb() {
     return hy({
-        title: `Terms of Service — BoomBoard`,
-        description: `The terms for using BoomBoard: acceptable use, accounts, user uploads, intellectual property, prohibited content, moderation, and service availability.`,
+        title: `Terms of Service — BoomJay`,
+        description: `The terms for using BoomJay: acceptable use, accounts, user uploads, intellectual property, prohibited content, moderation, and service availability.`,
         url: window.location.href
     }),
     (0,
@@ -34905,7 +34875,7 @@ function Qb() {
             children: [(0,
             I.jsx)(Zt, {
                 size: 16
-            }), ` Back to BoomBoard`]
+            }), ` Back to BoomJay`]
         }), (0,
         I.jsx)(`h1`, {
             className: `text-3xl font-extrabold`,
@@ -34919,7 +34889,7 @@ function Qb() {
             className: `mt-6 space-y-6 text-sm leading-relaxed text-muted-foreground`,
             children: [(0,
             I.jsx)(`p`, {
-                children: `By using BoomBoard, you agree to these Terms of Service. If you do not agree, please do not use the service. These terms are written to be readable, not to be a substitute for legal advice.`
+                children: `By using BoomJay, you agree to these Terms of Service. If you do not agree, please do not use the service. These terms are written to be readable, not to be a substitute for legal advice.`
             }), (0,
             I.jsxs)(`section`, {
                 children: [(0,
@@ -34942,7 +34912,7 @@ function Qb() {
                     className: `mt-2 list-disc space-y-1 pl-5`,
                     children: [(0,
                     I.jsx)(`li`, {
-                        children: `Use BoomBoard only for lawful purposes.`
+                        children: `Use BoomJay only for lawful purposes.`
                     }), (0,
                     I.jsx)(`li`, {
                         children: `Do not attempt to disrupt, overload, or reverse-engineer the service.`
@@ -34954,7 +34924,7 @@ function Qb() {
                         children: `Do not use automated tools to generate fake plays, reports, or accounts.`
                     }), (0,
                     I.jsx)(`li`, {
-                        children: `Do not use BoomBoard to harass, threaten, or harm anyone.`
+                        children: `Do not use BoomJay to harass, threaten, or harm anyone.`
                     })]
                 })]
             }), (0,
@@ -34971,7 +34941,7 @@ function Qb() {
                         to: `/guidelines`,
                         className: `text-primary underline`,
                         children: `Community Guidelines`
-                    }), `. You grant BoomBoard a limited license to host, play, display, and process that content inside the service so other users can play and share it.`]
+                    }), `. You grant BoomJay a limited license to host, play, display, and process that content inside the service so other users can play and share it.`]
                 })]
             }), (0,
             I.jsxs)(`section`, {
@@ -34982,7 +34952,7 @@ function Qb() {
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-2`,
-                    children: `You keep ownership of anything you upload; BoomBoard does not claim ownership of your content. You must not upload copyrighted music, film, television, or other audio you do not have the rights to share. If you are a rights holder and believe a sound uses your work without permission, use the Report button on the sound’s page or contact us and we will review and remove infringing content.`
+                    children: `You keep ownership of anything you upload; BoomJay does not claim ownership of your content. You must not upload copyrighted music, film, television, or other audio you do not have the rights to share. If you are a rights holder and believe a sound uses your work without permission, use the Report button on the sound’s page or contact us and we will review and remove infringing content.`
                 })]
             }), (0,
             I.jsxs)(`section`, {
@@ -35053,7 +35023,7 @@ function Qb() {
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-2`,
-                    children: `We work to keep BoomBoard available but do not guarantee uninterrupted or error-free operation. We may change features, pause the service for maintenance, or stop offering parts of the service at any time without prior notice.`
+                    children: `We work to keep BoomJay available but do not guarantee uninterrupted or error-free operation. We may change features, pause the service for maintenance, or stop offering parts of the service at any time without prior notice.`
                 })]
             }), (0,
             I.jsxs)(`section`, {
@@ -35064,7 +35034,7 @@ function Qb() {
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-2`,
-                    children: `The service is provided “as is” and “as available” without warranties of any kind. We do not promise that every sound is original, licensed, or free of third-party rights — that responsibility rests with the uploader. User-generated content reflects the views of its creators, not BoomBoard.`
+                    children: `The service is provided “as is” and “as available” without warranties of any kind. We do not promise that every sound is original, licensed, or free of third-party rights — that responsibility rests with the uploader. User-generated content reflects the views of its creators, not BoomJay.`
                 })]
             }), (0,
             I.jsxs)(`section`, {
@@ -35075,7 +35045,7 @@ function Qb() {
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-2`,
-                    children: `To the fullest extent permitted by law, BoomBoard is not liable for indirect, incidental, or consequential damages arising from your use of the service or from user-generated content.`
+                    children: `To the fullest extent permitted by law, BoomJay is not liable for indirect, incidental, or consequential damages arising from your use of the service or from user-generated content.`
                 })]
             }), (0,
             I.jsxs)(`section`, {
@@ -35086,7 +35056,7 @@ function Qb() {
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-2`,
-                    children: `We may update these terms from time to time. The “Last updated” date reflects the most recent revision. Continued use of BoomBoard after changes constitutes acceptance of the updated terms.`
+                    children: `We may update these terms from time to time. The “Last updated” date reflects the most recent revision. Continued use of BoomJay after changes constitutes acceptance of the updated terms.`
                 })]
             }), (0,
             I.jsxs)(`section`, {
@@ -35116,8 +35086,8 @@ function Qb() {
 function $b() {
     let {toast: e} = ee();
     hy({
-        title: `Contact & Report Content — BoomBoard`,
-        description: `Get in touch with the BoomBoard team for questions, feedback, bug reports, or to report a sound that may violate our guidelines or your copyright.`,
+        title: `Contact & Report Content — BoomJay`,
+        description: `Get in touch with the BoomJay team for questions, feedback, bug reports, or to report a sound that may violate our guidelines or your copyright.`,
         url: window.location.href
     });
     let[t,n] = (0,
@@ -35136,7 +35106,7 @@ function $b() {
             children: [(0,
             I.jsx)(Zt, {
                 size: 16
-            }), ` Back to BoomBoard`]
+            }), ` Back to BoomJay`]
         }), (0,
         I.jsx)(`h1`, {
             className: `text-3xl font-extrabold`,
@@ -35180,7 +35150,7 @@ function $b() {
             I.jsxs)(`form`, {
                 onSubmit: n => {
                     n.preventDefault();
-                    let i = encodeURIComponent(`BoomBoard contact from ${t || `a user`}`)
+                    let i = encodeURIComponent(`BoomJay contact from ${t || `a user`}`)
                       , o = encodeURIComponent(`${a}\n\nFrom: ${t} (${r})`);
                     window.location.href = `mailto:noahboomboard@gmail.com?subject=${i}&body=${o}`,
                     e({
@@ -35252,8 +35222,8 @@ function ex() {
       , [n,r] = (0,
     _.useState)(!0);
     return hy({
-        title: `Audio Trends & Meme Blog | BoomBoard`,
-        description: `Original articles and weekly roundups on trending audio memes, sound design tips, and community highlights from the BoomBoard soundboard.`,
+        title: `Audio Trends & Meme Blog | BoomJay`,
+        description: `Original articles and weekly roundups on trending audio memes, sound design tips, and community highlights from the BoomJay soundboard.`,
         url: window.location.href,
         type: `website`
     }),
@@ -35275,7 +35245,7 @@ function ex() {
                 children: [(0,
                 I.jsx)(Zt, {
                     size: 16
-                }), ` Back to BoomBoard`]
+                }), ` Back to BoomJay`]
             }), (0,
             I.jsxs)(`header`, {
                 className: `mb-8`,
@@ -35288,7 +35258,7 @@ function ex() {
                     }), (0,
                     I.jsx)(`span`, {
                         className: `text-xs font-bold uppercase tracking-wider`,
-                        children: `BoomBoard Blog`
+                        children: `BoomJay Blog`
                     })]
                 }), (0,
                 I.jsx)(`h1`, {
@@ -42354,8 +42324,8 @@ function RD() {
     , [e]);
     let a = window.location.href;
     return hy({
-        title: t ? `${t.title} | BoomBoard Blog` : `BoomBoard Blog`,
-        description: t?.excerpt || `Original articles on trending audio memes and sound design from BoomBoard.`,
+        title: t ? `${t.title} | BoomJay Blog` : `BoomJay Blog`,
+        description: t?.excerpt || `Original articles on trending audio memes and sound design from BoomJay.`,
         url: a,
         image: t?.image_url,
         type: `article`,
@@ -42445,8 +42415,8 @@ function RD() {
 }
 function zD() {
     return hy({
-        title: `About BoomBoard — What it is and how it works`,
-        description: `BoomBoard is a free community soundboard where people discover, play, share, and upload short sound effects and meme clips with instant playback.`,
+        title: `About BoomJay — What it is and how it works`,
+        description: `BoomJay is a free community soundboard where people discover, play, share, and upload short sound effects and meme clips with instant playback.`,
         url: window.location.href
     }),
     (0,
@@ -42459,11 +42429,11 @@ function zD() {
             children: [(0,
             I.jsx)(Zt, {
                 size: 16
-            }), ` Back to BoomBoard`]
+            }), ` Back to BoomJay`]
         }), (0,
         I.jsx)(`h1`, {
             className: `text-3xl font-extrabold`,
-            children: `About BoomBoard`
+            children: `About BoomJay`
         }), (0,
         I.jsx)(`p`, {
             className: `mt-2 text-sm text-muted-foreground`,
@@ -42477,11 +42447,11 @@ function zD() {
                 children: [(0,
                 I.jsx)(`h2`, {
                     className: `text-lg font-semibold text-foreground`,
-                    children: `What BoomBoard is`
+                    children: `What BoomJay is`
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-3`,
-                    children: `BoomBoard is a free, web-based soundboard. It collects short audio clips — meme sounds, gaming stingers, reaction snippets, and classic sound effects — into one fast library you can play instantly from any phone, tablet, or desktop browser. There is nothing to install and no account needed to listen.`
+                    children: `BoomJay is a free, web-based soundboard. It collects short audio clips — meme sounds, gaming stingers, reaction snippets, and classic sound effects — into one fast library you can play instantly from any phone, tablet, or desktop browser. There is nothing to install and no account needed to listen.`
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-3`,
@@ -42589,7 +42559,7 @@ function zD() {
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-3`,
-                    children: `Most clips on BoomBoard come from users. If you make a funny noise, record a clean effect, or capture a short original sting, you can upload it for everyone to play. Uploads require an account so we can show who shared what and keep the library accountable. You keep ownership of anything you upload — BoomBoard simply hosts and plays it with your permission.`
+                    children: `Most clips on BoomJay come from users. If you make a funny noise, record a clean effect, or capture a short original sting, you can upload it for everyone to play. Uploads require an account so we can show who shared what and keep the library accountable. You keep ownership of anything you upload — BoomJay simply hosts and plays it with your permission.`
                 })]
             }), (0,
             I.jsxs)(`div`, {
@@ -42614,7 +42584,7 @@ function zD() {
                         to: `/guidelines`,
                         className: `text-primary underline`,
                         children: `Community Guidelines`
-                    }), `. BoomBoard reviews sounds before publication, including a review for compliance with our content and publishing-rights requirements.`]
+                    }), `. BoomJay reviews sounds before publication, including a review for compliance with our content and publishing-rights requirements.`]
                 })]
             }), (0,
             I.jsxs)(`p`, {
@@ -42635,8 +42605,8 @@ function zD() {
     })
 }
 var BD = [{
-    q: `What is BoomBoard?`,
-    a: `BoomBoard is a free online soundboard — a grid of short audio clips (meme sounds, gaming stingers, reaction clips, and sound effects) that you can play instantly in your browser. No app download is required to listen, and every clip plays with a single tap.`
+    q: `What is BoomJay?`,
+    a: `BoomJay is a free online soundboard — a grid of short audio clips (meme sounds, gaming stingers, reaction clips, and sound effects) that you can play instantly in your browser. No app download is required to listen, and every clip plays with a single tap.`
 }, {
     q: `How do I play a sound?`,
     a: `Tap or click any circular sound button on the home page and the clip starts immediately. Only one clip plays at a time: tapping a different button stops the current one. Tapping the same button while it is playing stops it. You can also open a sound's own page for a larger player with share and report options.`
@@ -42648,7 +42618,7 @@ var BD = [{
     a: `Tap the heart icon on any sound to favorite it. Favorites are stored locally in your browser so they are ready instantly when you come back. Open the My Soundboard panel to see and play your favorited clips. Clearing your browser storage will remove local favorites.`
 }, {
     q: `How does sound history work?`,
-    a: `BoomBoard keeps a local record of the sounds you have recently played so you can find them again quickly. This history is stored in your browser, not on your account, so it stays private to your device. You can clear it from your browser settings at any time.`
+    a: `BoomJay keeps a local record of the sounds you have recently played so you can find them again quickly. This history is stored in your browser, not on your account, so it stays private to your device. You can clear it from your browser settings at any time.`
 }, {
     q: `How does the mixer work?`,
     a: `The mixer (a PRO feature) lets you layer and combine multiple sounds together instead of playing one at a time. Open the mixer from the toolbar, add the sounds you want, and trigger them together to build your own combo. The mixer is separate from the main board, which always plays one clip at a time.`
@@ -42684,8 +42654,8 @@ function VD() {
     let[e,t] = (0,
     _.useState)(0);
     return hy({
-        title: `Help & FAQ — BoomBoard`,
-        description: `Answers about playing sounds, searching, favorites, history, the mixer, voice effects, uploads, reporting, accounts, and fixing audio issues on BoomBoard.`,
+        title: `Help & FAQ — BoomJay`,
+        description: `Answers about playing sounds, searching, favorites, history, the mixer, voice effects, uploads, reporting, accounts, and fixing audio issues on BoomJay.`,
         url: window.location.href
     }),
     (0,
@@ -42698,7 +42668,7 @@ function VD() {
             children: [(0,
             I.jsx)(Zt, {
                 size: 16
-            }), ` Back to BoomBoard`]
+            }), ` Back to BoomJay`]
         }), (0,
         I.jsx)(`h1`, {
             className: `text-3xl font-extrabold`,
@@ -42706,7 +42676,7 @@ function VD() {
         }), (0,
         I.jsx)(`p`, {
             className: `mt-2 text-sm text-muted-foreground`,
-            children: `Answers about playing, finding, uploading, and reporting sounds on BoomBoard.`
+            children: `Answers about playing, finding, uploading, and reporting sounds on BoomJay.`
         }), (0,
         I.jsx)(`div`, {
             className: `mt-8 space-y-2.5`,
@@ -42757,8 +42727,8 @@ function VD() {
 }
 function HD() {
     return hy({
-        title: `Community & Upload Guidelines — BoomBoard`,
-        description: `BoomBoard's rules for uploads: what you can share, prohibited content, rights and permission, the review queue, reporting, and enforcement.`,
+        title: `Community & Upload Guidelines — BoomJay`,
+        description: `BoomJay's rules for uploads: what you can share, prohibited content, rights and permission, the review queue, reporting, and enforcement.`,
         url: window.location.href
     }),
     (0,
@@ -42771,7 +42741,7 @@ function HD() {
             children: [(0,
             I.jsx)(Zt, {
                 size: 16
-            }), ` Back to BoomBoard`]
+            }), ` Back to BoomJay`]
         }), (0,
         I.jsx)(`h1`, {
             className: `text-3xl font-extrabold`,
@@ -42785,7 +42755,7 @@ function HD() {
             className: `mt-8 space-y-6 text-sm leading-relaxed text-muted-foreground`,
             children: [(0,
             I.jsxs)(`p`, {
-                children: [`BoomBoard is a community soundboard. These guidelines explain what you may upload, what is not allowed, and how we keep the library useful and safe. By uploading, you agree to follow them. These rules work together with our`, ` `, (0,
+                children: [`BoomJay is a community soundboard. These guidelines explain what you may upload, what is not allowed, and how we keep the library useful and safe. By uploading, you agree to follow them. These rules work together with our`, ` `, (0,
                 I.jsx)(G, {
                     to: `/terms`,
                     className: `text-primary underline`,
@@ -42888,15 +42858,15 @@ function HD() {
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-3`,
-                    children: `You are responsible for the audio you upload. BoomBoard does not claim ownership of user uploads, and we do not verify rights on your behalf — you must have permission before you upload. When you submit a sound you must confirm:`
+                    children: `You are responsible for the audio you upload. BoomJay does not claim ownership of user uploads, and we do not verify rights on your behalf — you must have permission before you upload. When you submit a sound you must confirm:`
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-3 rounded-lg border border-white/10 bg-white/5 p-3 italic`,
-                    children: `“I own this content or have the necessary rights or permission to upload and share it, and it follows the BoomBoard Community Guidelines.”`
+                    children: `“I own this content or have the necessary rights or permission to upload and share it, and it follows the BoomJay Community Guidelines.”`
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-3`,
-                    children: `This confirmation is required for every upload. By uploading, you grant BoomBoard permission to host and play the clip inside the service. You keep ownership of your audio.`
+                    children: `This confirmation is required for every upload. By uploading, you grant BoomJay permission to host and play the clip inside the service. You keep ownership of your audio.`
                 }), (0,
                 I.jsxs)(`p`, {
                     className: `mt-3`,
@@ -42986,7 +42956,7 @@ var UD = {
     Reactions: `Reaction sounds for when words are not enough. Gasps, laughs, and exclamations that turn a moment into a shareable clip.`
 };
 function WD(e) {
-    return UD[e] || `Browse ${e} sound clips on BoomBoard, a free community soundboard. Tap any sound to play it instantly, save your favorites, and share clips with friends. Every upload is reviewed before it goes live.`
+    return UD[e] || `Browse ${e} sound clips on BoomJay, a free community soundboard. Tap any sound to play it instantly, save your favorites, and share clips with friends. Every upload is reviewed before it goes live.`
 }
 function GD() {
     let {categories: e} = C_()
@@ -42995,8 +42965,8 @@ function GD() {
       , [r,i] = (0,
     _.useState)(!0);
     return hy({
-        title: `Sound Categories — Browse BoomBoard Sounds`,
-        description: `Browse BoomBoard sounds by category — meme sounds, gaming stingers, reaction clips, sound effects, and trending audio. Find the right clip fast.`,
+        title: `Sound Categories — Browse BoomJay Sounds`,
+        description: `Browse BoomJay sounds by category — meme sounds, gaming stingers, reaction clips, sound effects, and trending audio. Find the right clip fast.`,
         url: window.location.href
     }),
     (0,
@@ -43040,7 +43010,7 @@ function GD() {
                 I.jsx)(G, {
                     to: `/`,
                     className: `text-xl font-black tracking-wider bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-500 bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(34,211,238,0.5)]`,
-                    children: `BOOMBOARD`
+                    children: `BOOMJAY`
                 }), (0,
                 I.jsx)(G, {
                     to: `/`,
@@ -43058,7 +43028,7 @@ function GD() {
                 children: [(0,
                 I.jsx)(Zt, {
                     size: 16
-                }), ` Back to BoomBoard`]
+                }), ` Back to BoomJay`]
             }), (0,
             I.jsxs)(`div`, {
                 className: `mt-4 rounded-2xl border border-white/10 bg-[#0a0f1a]/85 p-6 backdrop-blur-xl`,
@@ -43069,7 +43039,7 @@ function GD() {
                 }), (0,
                 I.jsx)(`p`, {
                     className: `mt-2 text-sm leading-relaxed text-white/80`,
-                    children: `BoomBoard organizes sounds into categories so you can find the right clip fast. Pick a category below to see every sound inside it, or use the search on the home page to look for a specific title.`
+                    children: `BoomJay organizes sounds into categories so you can find the right clip fast. Pick a category below to see every sound inside it, or use the search on the home page to look for a specific title.`
                 })]
             }), (0,
             I.jsx)(`div`, {
@@ -43087,7 +43057,7 @@ function GD() {
                             style: {
                                 background: `${i}22`
                             },
-                            children: e.emoji || x_[e.name] || `🔊`
+                            children: bbIcon(e.emoji || x_[e.name])
                         }), (0,
                         I.jsxs)(`div`, {
                             className: `min-w-0 flex-1`,
@@ -43180,7 +43150,7 @@ function KD({sound: e, favorited: t, onToggleFavorite: n}) {
                     style: {
                         background: `radial-gradient(circle at 30% 30%, ${e.color}, ${e.color}55)`
                     },
-                    children: e.emoji || `🔊`
+                    children: bbIcon(e.emoji)
                 })
             }), !r && a && (0,
             I.jsx)(`span`, {
@@ -43244,7 +43214,7 @@ function qD() {
     _.useState)(`popular`)
       , {isFavorite: u, toggleFavorite: d} = G_();
     hy({
-        title: `${t} Sounds — BoomBoard`,
+        title: `${t} Sounds — BoomJay`,
         description: WD(t),
         url: window.location.href
     }),
@@ -43296,7 +43266,7 @@ function qD() {
                 I.jsx)(G, {
                     to: `/`,
                     className: `text-xl font-black tracking-wider bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-500 bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(34,211,238,0.5)]`,
-                    children: `BOOMBOARD`
+                    children: `BOOMJAY`
                 }), (0,
                 I.jsx)(G, {
                     to: `/categories`,
@@ -43327,7 +43297,7 @@ function qD() {
                         style: {
                             background: `${m}22`
                         },
-                        children: p
+                        children: bbIcon(p, 24)
                     }), (0,
                     I.jsxs)(`div`, {
                         children: [(0,
@@ -43393,7 +43363,7 @@ function qD() {
                 children: [(0,
                 I.jsx)(`div`, {
                     className: `mb-3 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-3xl backdrop-blur-xl`,
-                    children: `🔍`
+                    children: bbIcon('🔍', 26)
                 }), (0,
                 I.jsx)(`p`, {
                     className: `font-semibold text-white text-outline`,
@@ -43557,5 +43527,92 @@ function YD() {
         })
     })
 }
+
+/* BoomJay SVG icons — the UI draws every emoji as an SVG icon instead of a glyph. */
+var BB_ICON_PATHS = {
+    speaker: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>',
+    mute: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6M21 9l-5 6"/>',
+    star: '<path d="m12 3 2.9 5.9 6.1.9-4.5 4.4 1.1 6.1L12 17.4l-5.6 2.9 1.1-6.1L3 9.8l6.1-.9L12 3Z"/>',
+    party: '<path d="m4 20 4.6-12L20 12 4 20Z"/><path d="M14 3v2M19 5l-1.5 1.5M21 10h-2M9 3v1"/>',
+    check: '<path d="m4 12 5 5L20 6"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
+    message: '<path d="M21 11.5a8 8 0 0 1-8 8H8l-5 3 1.5-5A8 8 0 1 1 21 11.5Z"/>',
+    gamepad: '<rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 12h4M9 10v4M16 11h.01M18 13h.01"/>',
+    music: '<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    flame: '<path d="M12 3c4 4 5 6 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3 1-6 1-8Z"/>',
+    bolt: '<path d="m13 2-9 12h6l-1 8 9-12h-6l1-8Z"/>',
+    skull: '<path d="M12 3a7 7 0 0 0-7 7v4l2 2v3h10v-3l2-2v-4a7 7 0 0 0-7-7Z"/><circle cx="9.5" cy="11" r="1.3"/><circle cx="14.5" cy="11" r="1.3"/>',
+    laugh: '<circle cx="12" cy="12" r="9"/><path d="M8 14a4 4 0 0 0 8 0M9 9h.01M15 9h.01"/>',
+    alert: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    run: '<circle cx="15" cy="5" r="2"/><path d="m7 21 4-5-2-3 3-4 3 3 4 1M5 12l3-2 2 2"/>',
+    robot: '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/>',
+    paw: '<circle cx="6.5" cy="9" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/><circle cx="16" cy="8" r="1.8"/><path d="M12 11c3 0 5 2 5 4.2A3.3 3.3 0 0 1 13.7 18h-3.4A3.3 3.3 0 0 1 7 15.2C7 13 9 11 12 11Z"/>',
+    megaphone: '<path d="m3 11 14-6v14L3 13v-2Z"/><path d="M7 13v5a2 2 0 0 0 4 0v-4"/>',
+    mask: '<path d="M4 5h16v6a8 8 0 0 1-16 0V5Z"/><path d="M8.5 10h.01M15.5 10h.01M9 14h6"/>',
+    alien: '<path d="M12 3c4 0 7 3 7 7 0 5-7 11-7 11S5 15 5 10c0-4 3-7 7-7Z"/><path d="M9.5 10h.01M14.5 10h.01"/>',
+    users: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M17 5.5a3 3 0 0 1 0 5.8M18 20a6 6 0 0 0-3-5.2"/>',
+    dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"/>',
+    headphones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/>',
+    brain: '<path d="M10 4a3 3 0 0 0-3 3 3 3 0 0 0-.8 5.7A3 3 0 0 0 9 18h1V4h-.5Zm4 0a3 3 0 0 1 3 3 3 3 0 0 1 .8 5.7A3 3 0 0 1 15 18h-1V4h.5Z"/>',
+    wheel: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'
+}
+var BB_EMOJI_ICON = {
+    '🔊': 'speaker',
+    '🔇': 'mute',
+    '⭐': 'star',
+    '🎉': 'party',
+    '✓': 'check',
+    '✕': 'close',
+    '🔽': 'down',
+    '🔍': 'search',
+    '💬': 'message',
+    '🎮': 'gamepad',
+    '🎵': 'music',
+    '🔥': 'flame',
+    '⚡': 'bolt',
+    '💀': 'skull',
+    '😂': 'laugh',
+    '😱': 'alert',
+    '🎙': 'mic',
+    '🎙️': 'mic',
+    '🏃': 'run',
+    '🤖': 'robot',
+    '🐿': 'paw',
+    '🐿️': 'paw',
+    '📣': 'megaphone',
+    '👹': 'mask',
+    '👽': 'alien',
+    '👥': 'users',
+    '🎲': 'dice',
+    '🎧': 'headphones',
+    '🧠': 'brain',
+    '🎡': 'wheel',
+    '⚙': 'gear'
+}
+var BB_ICON_CHOICES = ['🔊', '🔥', '😂', '🎵', '🎮', '⚡', '💀', '⭐']
+function bbIcon(e, t, n) {
+    var r = BB_EMOJI_ICON[String(e == null ? '' : e).trim()] || 'music';
+    return (0,
+    I.jsx)(`svg`, {
+        viewBox: `0 0 24 24`,
+        width: t || 16,
+        height: t || 16,
+        fill: `none`,
+        stroke: `currentColor`,
+        strokeWidth: 2,
+        strokeLinecap: `round`,
+        strokeLinejoin: `round`,
+        className: n || `inline-block shrink-0`,
+        'aria-hidden': `true`,
+        dangerouslySetInnerHTML: {
+            __html: BB_ICON_PATHS[r] || BB_ICON_PATHS.music
+        }
+    })
+}
+
 g.createRoot(document.getElementById(`root`)).render((0,
 I.jsx)(YD, {}));
