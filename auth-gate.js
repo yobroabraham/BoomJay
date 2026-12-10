@@ -50,16 +50,24 @@
     return BUILTIN.concat(readAdded());
   }
 
-  function findAccount(username) {
-    var name = String(username || '').trim().toLowerCase();
+  function findAccount(identifier) {
+    var name = String(identifier || '').trim().toLowerCase();
     var all = accounts();
     for (var i = 0; i < all.length; i++) {
-      if (String(all[i].username || '').toLowerCase() === name) return all[i];
+      if (
+        String(all[i].username || '').toLowerCase() === name ||
+        String(all[i].email || '').toLowerCase() === name
+      ) {
+        return all[i];
+      }
     }
     return null;
   }
 
+  var memorySession = null;
+
   function session() {
+    if (memorySession) return memorySession;
     try {
       var user = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
       return user && user.id ? user : null;
@@ -69,11 +77,15 @@
   }
 
   function saveSession(user) {
-    localStorage.setItem(SESSION_KEY, JSON.stringify(user));
-    localStorage.setItem(TOKEN_KEY, 'bb-local-' + user.id);
+    memorySession = user;
+    try {
+      localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+      localStorage.setItem(TOKEN_KEY, 'bb-local-' + user.id);
+    } catch (e) {}
   }
 
   function clearSession() {
+    memorySession = null;
     try {
       localStorage.removeItem(SESSION_KEY);
       localStorage.removeItem(TOKEN_KEY);
@@ -82,7 +94,7 @@
 
   function login(username, password) {
     var account = findAccount(username);
-    if (!account || account.password !== password) {
+    if (!account || account.password !== String(password || '').trim()) {
       return { ok: false, error: 'Invalid username or password.' };
     }
     var user = {
@@ -182,14 +194,27 @@
     var user = session();
     if (!user || appLoading) return;
     appLoading = true;
-    if (!localStorage.getItem(TOKEN_KEY)) {
-      localStorage.setItem(TOKEN_KEY, 'bb-local-' + user.id);
-    }
+    try {
+      if (!localStorage.getItem(TOKEN_KEY)) {
+        localStorage.setItem(TOKEN_KEY, 'bb-local-' + user.id);
+      }
+    } catch (e) {}
     var root = document.getElementById('root');
     if (root) root.innerHTML = '';
     var script = document.createElement('script');
     script.type = 'module';
     script.src = APP_SCRIPT;
+    script.onerror = function () {
+      appLoading = false;
+      var box = document.getElementById('root');
+      if (box) {
+        box.innerHTML =
+          '<div class="bb-gate"><div class="bb-gate__card">' +
+          '<div class="bb-gate__brand">BOOMBOARD</div>' +
+          '<p class="bb-gate__tagline">The app could not load. Check your connection and reload the page.</p>' +
+          '</div></div>';
+      }
+    };
     document.body.appendChild(script);
     mountAdminLauncher(user);
   }
@@ -216,16 +241,25 @@
 
     var form = document.getElementById('bb-login-form');
     var error = document.getElementById('bb-login-error');
+    var button = form.querySelector('button[type="submit"]');
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       var username = document.getElementById('bb-username').value;
       var password = document.getElementById('bb-password').value;
-      var result = login(username, password);
+      var result;
+      try {
+        result = login(username, password);
+      } catch (e) {
+        result = { ok: false, error: 'Could not sign in. Reload the page and try again.' };
+      }
       if (!result.ok) {
         error.textContent = result.error;
         error.className = 'bb-gate__error bb-gate__error--visible';
         return;
       }
+      error.className = 'bb-gate__error';
+      button.disabled = true;
+      button.textContent = 'Loading sounds…';
       loadApp();
     });
   }
