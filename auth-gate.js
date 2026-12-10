@@ -1,4 +1,4 @@
-/* BoomBoard login gate + local accounts + admin panel.
+/* BoomJay login gate + local accounts + admin panel.
  *
  * Loaded before the app bundle. The app only starts once a valid account is
  * signed in, and the Base44 SDK auth calls are pointed at this local session so
@@ -17,7 +17,7 @@
       id: 'bb-jayden',
       username: 'Jayden',
       password: 'Jay123',
-      email: 'jayden@boomboard.app',
+      email: 'jayden@boomjay.app',
       role: 'admin',
       pro: true
     },
@@ -25,8 +25,9 @@
       id: 'bb-abraham',
       username: 'Abraham',
       password: 'A1033710337',
-      email: 'abraham@boomboard.app',
+      email: 'abraham@boomjay.app',
       role: 'admin',
+      owner: true,
       pro: true
     }
   ];
@@ -128,7 +129,7 @@
       id: 'bb-user-' + slug + '-' + Date.now().toString(36),
       username: name,
       password: pass,
-      email: slug + '@boomboard.app',
+      email: slug + '@boomjay.app',
       role: 'user',
       pro: !!vip
     };
@@ -149,6 +150,21 @@
 
   function isAdmin(user) {
     return !!user && user.role === 'admin';
+  }
+
+  /* Abraham owns the site; Jayden is an admin without sound or ad powers. */
+  function isOwner(user) {
+    return !!user && user.id === 'bb-abraham';
+  }
+
+  /* Regular users keep control of their own uploads; admin powers belong to the owner. */
+  function canModifySounds(user) {
+    if (!user) return false;
+    return user.role === 'admin' ? isOwner(user) : true;
+  }
+
+  function canManageAds(user) {
+    return isOwner(user);
   }
 
   /* Point the app's SDK auth at this local session. */
@@ -210,7 +226,7 @@
       if (box) {
         box.innerHTML =
           '<div class="bb-gate"><div class="bb-gate__card">' +
-          '<div class="bb-gate__brand">BOOMBOARD</div>' +
+          '<div class="bb-gate__brand">BOOMJAY</div>' +
           '<p class="bb-gate__tagline">The app could not load. Check your connection and reload the page.</p>' +
           '</div></div>';
       }
@@ -225,7 +241,7 @@
     root.innerHTML =
       '<div class="bb-gate">' +
       '  <div class="bb-gate__card">' +
-      '    <div class="bb-gate__brand">BOOMBOARD</div>' +
+      '    <div class="bb-gate__brand">BOOMJAY</div>' +
       '    <p class="bb-gate__tagline">Log in to play the sounds</p>' +
       '    <form id="bb-login-form" autocomplete="off">' +
       '      <label class="bb-gate__label" for="bb-username">Username</label>' +
@@ -235,7 +251,7 @@
       '      <div class="bb-gate__error" id="bb-login-error"></div>' +
       '      <button class="bb-gate__submit" type="submit">Log in</button>' +
       '    </form>' +
-      '    <p class="bb-gate__note">Accounts are handed out by the BoomBoard admins.</p>' +
+      '    <p class="bb-gate__note">Accounts are handed out by the BoomJay admins.</p>' +
       '  </div>' +
       '</div>';
 
@@ -400,7 +416,10 @@
       window.location.reload();
     },
     session: session,
-    accounts: accounts
+    accounts: accounts,
+    isOwner: isOwner,
+    canModifySounds: canModifySounds,
+    canManageAds: canManageAds
   };
 
   window.__bbAdmin = {
