@@ -24206,7 +24206,7 @@ function n_({sound: e, owned: t, isAdmin: n, favorited: r, onToggleFavorite: i, 
                     style: {
                         background: `radial-gradient(circle at 30% 30%, ${e.color}, ${e.color}55)`
                     },
-                    children: e.emoji || `🔊`
+                    children: bbIcon(e.emoji)
                 })
             }), !s && l && (0,
             I.jsx)(`span`, {
@@ -24376,7 +24376,7 @@ function o_({sound: e}) {
         children: [(0,
         I.jsx)(`span`, {
             className: `absolute -top-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-black shadow-lg shadow-amber-500/40`,
-            children: `⭐ Sound of the Day`
+            children: [bbIcon('⭐', 10), ' Sound of the Day']
         }), (0,
         I.jsxs)(`button`, {
             type: `button`,
@@ -24420,7 +24420,7 @@ function o_({sound: e}) {
                     style: {
                         background: `radial-gradient(circle at 30% 30%, ${e.color}, ${e.color}55)`
                     },
-                    children: e.emoji || `🔊`
+                    children: bbIcon(e.emoji)
                 })
             }), !t && (0,
             I.jsx)(`span`, {
@@ -25176,7 +25176,7 @@ function k_({open: e, onClose: t}) {
                     }), (0,
                     I.jsx)(`h3`, {
                         className: `text-lg font-bold`,
-                        children: `Your sound is uploaded! 🎉`
+                        children: ['Your sound is uploaded! ', bbIcon('🎉', 18)]
                     }), (0,
                     I.jsx)(`p`, {
                         className: `mt-1 text-sm text-muted-foreground`,
@@ -25751,7 +25751,7 @@ function M_({open: e, onClose: t, onUploaded: n, user: r}) {
                         children: i.map(e => (0,
                         I.jsxs)(`option`, {
                             value: e.name,
-                            children: [e.emoji ? `${e.emoji} ` : ``, e.name]
+                            children: e.name
                         }, e.name))
                     })]
                 }), (0,
@@ -25788,7 +25788,7 @@ function M_({open: e, onClose: t, onUploaded: n, user: r}) {
                             }), (0,
                             I.jsx)(`span`, {
                                 className: `text-xs text-emerald-400`,
-                                children: `✓ Approved — click to change`
+                                children: [bbIcon('✓', 12), ' Approved — click to change']
                             })]
                         }) : N === `checking` ? (0,
                         I.jsxs)(`div`, {
@@ -25912,7 +25912,7 @@ function M_({open: e, onClose: t, onUploaded: n, user: r}) {
                             }), (0,
                             I.jsx)(`span`, {
                                 className: `text-xs text-emerald-400`,
-                                children: `✓ Loaded — click to change`
+                                children: [bbIcon('✓', 12), ' Loaded — click to change']
                             })]
                         }) : (0,
                         I.jsxs)(`div`, {
@@ -26143,7 +26143,7 @@ function N_({open: e, onClose: t, title: n, subtitle: r}) {
         })
     })
 }
-function P_({user: e, isPro: t, onCancelSubscription: n, onTabCloak: r, onMyUploads: i, onMySoundboard: a, onReviewQueue: o, onSoundOfTheDay: s, onLogout: c, onBulkManage: l, onAdSettings: u, onImageLibrary: d, onFeedbackReview: f, onReports: p, onSendFeedback: m}) {
+function P_({user: e, tabCloakAllowed: q, onTabCloak: r, onMyUploads: i, onMySoundboard: a, onReviewQueue: o, onSoundOfTheDay: s, onLogout: c, onBulkManage: l, onAdSettings: u, onImageLibrary: d, onFeedbackReview: f, onReports: p, onSendFeedback: m}) {
     let[h,g] = (0,
     _.useState)(!1)
       , v = (0,
@@ -26213,7 +26213,7 @@ function P_({user: e, isPro: t, onCancelSubscription: n, onTabCloak: r, onMyUplo
             I.jsx)(_n, {
                 size: 16,
                 className: `text-rose-400`
-            }), `My Soundboard`, a, `text-rose-300`), y && b(`👥`, `Manage Accounts`, () => window.__bbAdmin && window.__bbAdmin.open()), o && (0,
+            }), `My Soundboard`, a, `text-rose-300`), y && b(bbIcon('👥', 16), `Manage Accounts`, () => window.__bbAdmin && window.__bbAdmin.open()), (o || q) && (0,
             I.jsxs)(I.Fragment, {
                 children: [(0,
                 I.jsx)(`div`, {
@@ -26222,34 +26222,20 @@ function P_({user: e, isPro: t, onCancelSubscription: n, onTabCloak: r, onMyUplo
                 I.jsx)(`p`, {
                     className: `px-4 pt-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground`,
                     children: `Owner`
-                }), b((0,
+                }), o && b((0,
                 I.jsx)(nn, {
                     size: 16,
                     className: `text-amber-400`
-                }), `Review Queue`, o, `text-amber-300`), b((0,
+                }), `Review Queue`, o, `text-amber-300`), o && b((0,
                 I.jsx)(er, {
                     size: 16,
                     className: `fill-current text-amber-400`
-                }), `Sound of the Day`, s, `text-amber-300`)]
-            }), t && n && (0,
-            I.jsxs)(I.Fragment, {
-                children: [(0,
-                I.jsx)(`div`, {
-                    className: `my-1 border-t border-white/10`
-                }), (0,
-                I.jsx)(`p`, {
-                    className: `px-4 pt-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground`,
-                    children: `PRO`
-                }), b((0,
-                I.jsx)(an, {
+                }), `Sound of the Day`, s, `text-amber-300`), q && b((0,
+                I.jsx)(un, {
                     size: 16,
-                    className: `text-yellow-400`
-                }), `Cancel Subscription`, n, `text-yellow-300/90`)]
-            }), b((0,
-            I.jsx)(un, {
-                size: 16,
-                className: `text-purple-400`
-            }), `Tab Cloak & Panic`, r, `text-purple-300`), y && (0,
+                    className: `text-purple-400`
+                }), `Tab Cloak & Panic`, r, `text-purple-300`)]
+            }), y && (0,
             I.jsxs)(I.Fragment, {
                 children: [(0,
                 I.jsx)(`div`, {
@@ -26390,7 +26376,7 @@ function F_({open: e, onClose: t, user: n, onChanged: r}) {
                     children: [(0,
                     I.jsx)(`div`, {
                         className: `mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/5 text-2xl`,
-                        children: `🎵`
+                        children: bbIcon('🎵', 20)
                     }), (0,
                     I.jsx)(`p`, {
                         className: `font-semibold`,
@@ -26409,7 +26395,7 @@ function F_({open: e, onClose: t, user: n, onChanged: r}) {
                         children: [(0,
                         I.jsx)(`span`, {
                             className: `text-3xl`,
-                            children: e.emoji || x_[e.category] || `🔊`
+                            children: bbIcon(e.emoji || x_[e.category])
                         }), (0,
                         I.jsx)(`span`, {
                             className: `line-clamp-2 px-1 text-center text-xs font-semibold`,
@@ -26593,7 +26579,7 @@ function I_({open: e, onClose: t, onChanged: n}) {
                             }) : (0,
                             I.jsx)(`div`, {
                                 className: `flex h-full w-full items-center justify-center text-2xl`,
-                                children: e.emoji || `🔊`
+                                children: bbIcon(e.emoji)
                             }), (0,
                             I.jsx)(`span`, {
                                 className: `absolute inset-0 flex items-center justify-center bg-black/45`,
@@ -26795,10 +26781,10 @@ function U_({user: e, onStreakUpdate: t}) {
                 });
                 t?.(c),
                 r(s ? {
-                    title: `🔥 Streak started!`,
+                    title: `Streak started!`,
                     description: `You're on a 1-day streak. Come back tomorrow to keep it going!`
                 } : {
-                    title: `🔥 ${i}-day streak!`,
+                    title: `${i}-day streak!`,
                     description: a ? `Nice! Come back tomorrow to keep it going.` : `You already checked in today.`
                 })
             } catch {
@@ -27254,7 +27240,7 @@ function q_({open: e, sound: t, onClose: n, onSaved: r}) {
                         children: i.map(e => (0,
                         I.jsxs)(`option`, {
                             value: e.name,
-                            children: [e.emoji ? `${e.emoji} ` : ``, e.name]
+                            children: e.name
                         }, e.name))
                     })]
                 }), (0,
@@ -27266,12 +27252,17 @@ function q_({open: e, sound: t, onClose: n, onSaved: r}) {
                         children: [(0,
                         I.jsx)(`label`, {
                             className: `text-sm font-semibold`,
-                            children: `Icon emoji`
+                            children: `Icon`
                         }), (0,
-                        I.jsx)(`input`, {
-                            value: h,
-                            onChange: e => g(e.target.value.slice(0, 4)),
-                            className: `h-11 w-full rounded-lg border border-white/10 bg-white/5 px-3 text-center text-lg outline-none focus:border-cyan-400/60`
+                        I.jsx)(`div`, {
+                            className: `flex flex-wrap items-center gap-1 rounded-lg border border-white/10 bg-white/5 p-1.5`,
+                            children: BB_ICON_CHOICES.map(e => (0,
+                            I.jsx)(`button`, {
+                                type: `button`,
+                                onClick: () => g(e),
+                                className: `flex h-8 w-8 items-center justify-center rounded-md border transition-colors ${h === e ? `border-cyan-400/60 bg-cyan-400/15 text-cyan-300` : `border-transparent text-muted-foreground hover:bg-white/10`}`,
+                                children: bbIcon(e, 16)
+                            }, e))
                         })]
                     }), (0,
                     I.jsxs)(`div`, {
@@ -27329,7 +27320,7 @@ function q_({open: e, sound: t, onClose: n, onSaved: r}) {
                             }), (0,
                             I.jsx)(`span`, {
                                 className: `text-xs text-emerald-400`,
-                                children: `✓ Approved — click to change`
+                                children: [bbIcon('✓', 12), ' Approved — click to change']
                             })]
                         }) : b === `checking` ? (0,
                         I.jsxs)(`div`, {
@@ -27837,7 +27828,7 @@ function J_({open: e, onClose: t, onChanged: n}) {
                         }), (0,
                         I.jsx)(`span`, {
                             className: `text-xl`,
-                            children: e.emoji || r.find(t => t.name === e.category)?.emoji || `🔊`
+                            children: bbIcon(e.emoji || r.find(t => t.name === e.category)?.emoji)
                         }), (0,
                         I.jsxs)(`div`, {
                             className: `min-w-0 flex-1`,
@@ -28933,7 +28924,7 @@ function Rv() {
                 className: `flex shrink-0 items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${e === t.id ? `border-cyan-400 bg-cyan-400 font-bold text-slate-900` : `border-transparent bg-slate-900/70 text-white text-outline hover:bg-slate-900`}`,
                 children: [(0,
                 I.jsx)(`span`, {
-                    children: t.emoji
+                    children: bbIcon(t.emoji)
                 }), r]
             }, t.id)
         }
@@ -29131,7 +29122,7 @@ function Bv({open: e, onClose: t, settings: n, onChanged: r}) {
                                 }) : (0,
                                 I.jsx)(`span`, {
                                     className: `flex h-full w-full items-center justify-center text-xl`,
-                                    children: e.emoji || `🔊`
+                                    children: bbIcon(e.emoji)
                                 }), (0,
                                 I.jsx)(`span`, {
                                     className: `absolute inset-0 flex items-center justify-center bg-black/45`,
@@ -29246,7 +29237,7 @@ function Vv({open: e, onClose: t, sounds: n, favorites: r, onPlaySound: i}) {
                                 style: {
                                     background: `radial-gradient(circle, ${e.color}, ${e.color}55)`
                                 },
-                                children: e.emoji || `🔊`
+                                children: bbIcon(e.emoji)
                             })
                         }), (0,
                         I.jsx)(`span`, {
@@ -29557,7 +29548,7 @@ function Zv({open: e, onClose: t, sounds: n}) {
                 children: [(0,
                 I.jsx)(`h2`, {
                     className: `text-lg font-bold`,
-                    children: `🔊 Sound Mixer`
+                    children: [bbIcon('🔊', 18), ' Sound Mixer']
                 }), (0,
                 I.jsx)(`button`, {
                     type: `button`,
@@ -29595,7 +29586,7 @@ function Zv({open: e, onClose: t, sounds: n}) {
                                 style: {
                                     background: `radial-gradient(circle, ${e.color}, ${e.color}55)`
                                 },
-                                children: e.emoji || `🔊`
+                                children: bbIcon(e.emoji)
                             })
                         }), (0,
                         I.jsx)(`span`, {
@@ -29627,7 +29618,7 @@ function Zv({open: e, onClose: t, sounds: n}) {
                             type: `button`,
                             onClick: () => g(e),
                             className: `rounded-full px-2 text-xs text-muted-foreground hover:text-red-400`,
-                            children: `✕`
+                            children: bbIcon('✕', 14)
                         })]
                     }, e.id))
                 }), (0,
@@ -29660,7 +29651,7 @@ function Zv({open: e, onClose: t, sounds: n}) {
                                 children: [(0,
                                 I.jsx)(`span`, {
                                     className: `text-xl`,
-                                    children: e.emoji || `🔊`
+                                    children: bbIcon(e.emoji)
                                 }), (0,
                                 I.jsx)(`span`, {
                                     className: `line-clamp-1 w-full text-center text-[10px]`,
@@ -29744,7 +29735,7 @@ function Qv({open: e, onClose: t, sounds: n, onPlaySound: r}) {
                 children: [(0,
                 I.jsx)(`h2`, {
                     className: `text-lg font-bold`,
-                    children: `🎡 Randomizer Roulette`
+                    children: [bbIcon('🎡', 18), ' Randomizer Roulette']
                 }), (0,
                 I.jsx)(`button`, {
                     type: `button`,
@@ -29764,7 +29755,7 @@ function Qv({open: e, onClose: t, sounds: n, onPlaySound: r}) {
                     children: [(0,
                     I.jsx)(`span`, {
                         className: `absolute left-1/2 top-[-6px] z-10 -translate-x-1/2 text-2xl`,
-                        children: `🔽`
+                        children: bbIcon('🔽', 22)
                     }), (0,
                     I.jsx)(`div`, {
                         className: `h-full w-full rounded-full border-4 border-white/20`,
@@ -29801,7 +29792,7 @@ function Qv({open: e, onClose: t, sounds: n, onPlaySound: r}) {
                                         style: {
                                             background: `radial-gradient(circle at 30% 30%, ${e.color || `#6366f1`}, ${e.color || `#6366f1`}55)`
                                         },
-                                        children: e.emoji || `🔊`
+                                        children: bbIcon(e.emoji)
                                     })
                                 }), (0,
                                 I.jsx)(`span`, {
@@ -29825,7 +29816,7 @@ function Qv({open: e, onClose: t, sounds: n, onPlaySound: r}) {
                         }) : (0,
                         I.jsx)(`span`, {
                             className: `flex h-full w-full items-center justify-center text-xs`,
-                            children: o.emoji || `🔊`
+                            children: bbIcon(o.emoji)
                         })
                     }), (0,
                     I.jsxs)(`span`, {
@@ -29946,7 +29937,7 @@ function $v({open: e, onClose: t, sounds: n, favorites: r, onPlaySound: i}) {
                                     style: {
                                         background: `radial-gradient(circle, ${e.color}, ${e.color}55)`
                                     },
-                                    children: e.emoji || `🔊`
+                                    children: bbIcon(e.emoji)
                                 })
                             }), (0,
                             I.jsx)(`span`, {
@@ -30050,7 +30041,7 @@ function ty({open: e, onClose: t, sounds: n, onPlaySound: r}) {
                                     style: {
                                         background: `radial-gradient(circle, ${e.color}, ${e.color}55)`
                                     },
-                                    children: e.emoji || `🔊`
+                                    children: bbIcon(e.emoji)
                                 })
                             }), (0,
                             I.jsx)(`span`, {
@@ -30662,7 +30653,7 @@ function Iy({sounds: e}) {
                     children: [(0,
                     I.jsx)(`span`, {
                         className: `text-lg`,
-                        children: e.emoji || `🔊`
+                        children: bbIcon(e.emoji)
                     }), (0,
                     I.jsx)(`span`, {
                         className: `line-clamp-1`,
@@ -30780,7 +30771,7 @@ function Ly({sounds: e}) {
                 className: `flex h-24 flex-col items-center justify-center rounded-xl border text-2xl transition disabled:opacity-60 ${u === e.id ? `scale-95 border-cyan-400 bg-cyan-400/30` : `border-white/10 bg-white/5 hover:bg-white/10`}`,
                 children: [(0,
                 I.jsx)(`span`, {
-                    children: e.emoji || `🔊`
+                    children: bbIcon(e.emoji)
                 }), (0,
                 I.jsx)(`span`, {
                     className: `mt-1 line-clamp-1 text-[10px] text-muted-foreground`,
@@ -30915,7 +30906,7 @@ function Ry({sounds: e}) {
         }), t === `result` && r !== null && (0,
         I.jsx)(`p`, {
             className: `text-center text-xs text-muted-foreground`,
-            children: r < 250 ? `Lightning fast ⚡` : r < 400 ? `Great reflexes!` : `Keep practicing!`
+            children: r < 250 ? ['Lightning fast ', bbIcon('⚡', 14)] : r < 400 ? `Great reflexes!` : `Keep practicing!`
         })]
     })
 }
@@ -31032,7 +31023,7 @@ function By({sounds: e, onPlaySound: t}) {
                         style: {
                             background: `radial-gradient(circle, ${e.color}, ${e.color}55)`
                         },
-                        children: e.emoji || `🔊`
+                        children: bbIcon(e.emoji)
                     })
                 }, e.id))
             })]
@@ -31045,7 +31036,7 @@ function By({sounds: e, onPlaySound: t}) {
             }), (0,
             I.jsx)(`p`, {
                 className: `text-xl font-extrabold`,
-                children: n === `won` ? `You found it! 🎉` : u === `timeout` ? `Out of time!` : `Wrong answer!`
+                children: n === `won` ? ['You found it! ', bbIcon('🎉', 16)] : u === `timeout` ? `Out of time!` : `Wrong answer!`
             }), (0,
             I.jsxs)(`p`, {
                 className: `text-sm text-muted-foreground`,
@@ -31245,7 +31236,7 @@ function Wy({open: e, onClose: t, sounds: n, onPlaySound: r, showFooterAd: i=!0}
                     children: [(0,
                     I.jsx)(`span`, {
                         className: `mr-1`,
-                        children: e.emoji
+                        children: bbIcon(e.emoji)
                     }), e.label]
                 }, e.id))
             }), (0,
@@ -31827,7 +31818,7 @@ function Yy() {
                         onClick: () => ge(!0),
                         className: `flex items-center gap-1.5 rounded-full border border-purple-400/30 bg-purple-400/10 px-3 py-2 text-sm font-semibold text-purple-300 transition-colors hover:bg-purple-400/20`,
                         title: `Mini-Games`,
-                        children: [`🎮`, (0,
+                        children: [bbIcon('🎮', 16), (0,
                         I.jsx)(`span`, {
                             className: `hidden lg:inline`,
                             children: `Games`
@@ -31864,8 +31855,7 @@ function Yy() {
                     I.jsx)(L_, {}), b ? (0,
                     I.jsx)(P_, {
                         user: b,
-                        isPro: Ee,
-                        onCancelSubscription: Ee && !De ? Pe : void 0,
+                        tabCloakAllowed: window.__bbAuth.canUseTabCloak(b),
                         onMyUploads: () => y(!0),
                         onMySoundboard: () => Se(!0),
                         onReviewQueue: Me ? () => ve(!0) : void 0,
@@ -31886,7 +31876,7 @@ function Yy() {
                             onClick: () => P(!0),
                             title: `Send feedback`,
                             className: `rounded-full border border-white/10 bg-white/5 px-3 py-2 text-sm font-semibold backdrop-blur-xl transition-colors hover:bg-white/10`,
-                            children: `💬`
+                            children: bbIcon('💬', 18)
                         }), (0,
                         I.jsx)(`button`, {
                             type: `button`,
@@ -32000,7 +31990,7 @@ function Yy() {
                 children: [(0,
                 I.jsx)(`div`, {
                     className: `mb-3 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-3xl backdrop-blur-xl`,
-                    children: `🔍`
+                    children: bbIcon('🔍', 26)
                 }), (0,
                 I.jsx)(`p`, {
                     className: `font-semibold text-white text-outline`,
@@ -32257,7 +32247,7 @@ function $y({status: e, variant: t=`full`}) {
             children: [(0,
             I.jsx)(`p`, {
                 className: `text-sm font-bold text-emerald-300`,
-                children: `✓ Rights Reviewed`
+                children: [bbIcon('✓', 14), ' Rights Reviewed']
             }), (0,
             I.jsx)(`p`, {
                 className: `text-xs text-emerald-200/80`,
@@ -32466,11 +32456,7 @@ function sb({soundId: e, user: t, onRequireAuth: n}) {
                     onClick: () => S(e),
                     className: `flex items-center gap-2 rounded-full border px-4 py-2 transition-colors ${n ? `border-cyan-400/60 bg-cyan-400/15` : `border-white/10 bg-white/5 hover:bg-white/10`}`,
                     title: n ? `Remove your reaction` : `React`,
-                    children: [(0,
-                    I.jsx)(`span`, {
-                        className: `text-xl`,
-                        children: e
-                    }), (0,
+                    children: [bbIcon(e, 20), (0,
                     I.jsx)(`span`, {
                         className: `text-sm font-semibold text-muted-foreground`,
                         children: l[e] || 0
@@ -33045,7 +33031,7 @@ function vb() {
             children: [(0,
             I.jsx)(`div`, {
                 className: `flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-3xl backdrop-blur-xl`,
-                children: `🔇`
+                children: bbIcon('🔇', 30)
             }), (0,
             I.jsx)(`p`, {
                 className: `text-lg font-semibold`,
@@ -33115,7 +33101,7 @@ function vb() {
                         style: {
                             background: `radial-gradient(circle at 30% 30%, ${n.color}, ${n.color}55)`
                         },
-                        children: n.emoji || `🔊`
+                        children: bbIcon(n.emoji)
                     })
                 }), (0,
                 I.jsx)(`span`, {
@@ -33171,7 +33157,7 @@ function vb() {
                         className: `flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors ${u === e.id ? `border-cyan-400 bg-cyan-400 font-bold text-slate-900` : `border-transparent bg-slate-900/70 text-white hover:bg-slate-900`}`,
                         children: [(0,
                         I.jsx)(`span`, {
-                            children: e.emoji
+                            children: bbIcon(e.emoji)
                         }), e.label]
                     }, e.id))
                 })]
@@ -33362,7 +33348,7 @@ function vb() {
                                 src: e.image_url,
                                 fittingType: `fill`,
                                 className: `h-full w-full`
-                            }) : e.emoji || `🔊`
+                            }) : bbIcon(e.emoji)
                         }), (0,
                         I.jsx)(`span`, {
                             className: `min-w-0 flex-1`,
@@ -43071,7 +43057,7 @@ function GD() {
                             style: {
                                 background: `${i}22`
                             },
-                            children: e.emoji || x_[e.name] || `🔊`
+                            children: bbIcon(e.emoji || x_[e.name])
                         }), (0,
                         I.jsxs)(`div`, {
                             className: `min-w-0 flex-1`,
@@ -43164,7 +43150,7 @@ function KD({sound: e, favorited: t, onToggleFavorite: n}) {
                     style: {
                         background: `radial-gradient(circle at 30% 30%, ${e.color}, ${e.color}55)`
                     },
-                    children: e.emoji || `🔊`
+                    children: bbIcon(e.emoji)
                 })
             }), !r && a && (0,
             I.jsx)(`span`, {
@@ -43311,7 +43297,7 @@ function qD() {
                         style: {
                             background: `${m}22`
                         },
-                        children: p
+                        children: bbIcon(p, 24)
                     }), (0,
                     I.jsxs)(`div`, {
                         children: [(0,
@@ -43377,7 +43363,7 @@ function qD() {
                 children: [(0,
                 I.jsx)(`div`, {
                     className: `mb-3 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-3xl backdrop-blur-xl`,
-                    children: `🔍`
+                    children: bbIcon('🔍', 26)
                 }), (0,
                 I.jsx)(`p`, {
                     className: `font-semibold text-white text-outline`,
@@ -43541,5 +43527,92 @@ function YD() {
         })
     })
 }
+
+/* BoomJay SVG icons — the UI draws every emoji as an SVG icon instead of a glyph. */
+var BB_ICON_PATHS = {
+    speaker: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>',
+    mute: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6M21 9l-5 6"/>',
+    star: '<path d="m12 3 2.9 5.9 6.1.9-4.5 4.4 1.1 6.1L12 17.4l-5.6 2.9 1.1-6.1L3 9.8l6.1-.9L12 3Z"/>',
+    party: '<path d="m4 20 4.6-12L20 12 4 20Z"/><path d="M14 3v2M19 5l-1.5 1.5M21 10h-2M9 3v1"/>',
+    check: '<path d="m4 12 5 5L20 6"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
+    message: '<path d="M21 11.5a8 8 0 0 1-8 8H8l-5 3 1.5-5A8 8 0 1 1 21 11.5Z"/>',
+    gamepad: '<rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 12h4M9 10v4M16 11h.01M18 13h.01"/>',
+    music: '<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    flame: '<path d="M12 3c4 4 5 6 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3 1-6 1-8Z"/>',
+    bolt: '<path d="m13 2-9 12h6l-1 8 9-12h-6l1-8Z"/>',
+    skull: '<path d="M12 3a7 7 0 0 0-7 7v4l2 2v3h10v-3l2-2v-4a7 7 0 0 0-7-7Z"/><circle cx="9.5" cy="11" r="1.3"/><circle cx="14.5" cy="11" r="1.3"/>',
+    laugh: '<circle cx="12" cy="12" r="9"/><path d="M8 14a4 4 0 0 0 8 0M9 9h.01M15 9h.01"/>',
+    alert: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    run: '<circle cx="15" cy="5" r="2"/><path d="m7 21 4-5-2-3 3-4 3 3 4 1M5 12l3-2 2 2"/>',
+    robot: '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/>',
+    paw: '<circle cx="6.5" cy="9" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/><circle cx="16" cy="8" r="1.8"/><path d="M12 11c3 0 5 2 5 4.2A3.3 3.3 0 0 1 13.7 18h-3.4A3.3 3.3 0 0 1 7 15.2C7 13 9 11 12 11Z"/>',
+    megaphone: '<path d="m3 11 14-6v14L3 13v-2Z"/><path d="M7 13v5a2 2 0 0 0 4 0v-4"/>',
+    mask: '<path d="M4 5h16v6a8 8 0 0 1-16 0V5Z"/><path d="M8.5 10h.01M15.5 10h.01M9 14h6"/>',
+    alien: '<path d="M12 3c4 0 7 3 7 7 0 5-7 11-7 11S5 15 5 10c0-4 3-7 7-7Z"/><path d="M9.5 10h.01M14.5 10h.01"/>',
+    users: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M17 5.5a3 3 0 0 1 0 5.8M18 20a6 6 0 0 0-3-5.2"/>',
+    dice: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01"/>',
+    headphones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/>',
+    brain: '<path d="M10 4a3 3 0 0 0-3 3 3 3 0 0 0-.8 5.7A3 3 0 0 0 9 18h1V4h-.5Zm4 0a3 3 0 0 1 3 3 3 3 0 0 1 .8 5.7A3 3 0 0 1 15 18h-1V4h.5Z"/>',
+    wheel: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>'
+}
+var BB_EMOJI_ICON = {
+    '🔊': 'speaker',
+    '🔇': 'mute',
+    '⭐': 'star',
+    '🎉': 'party',
+    '✓': 'check',
+    '✕': 'close',
+    '🔽': 'down',
+    '🔍': 'search',
+    '💬': 'message',
+    '🎮': 'gamepad',
+    '🎵': 'music',
+    '🔥': 'flame',
+    '⚡': 'bolt',
+    '💀': 'skull',
+    '😂': 'laugh',
+    '😱': 'alert',
+    '🎙': 'mic',
+    '🎙️': 'mic',
+    '🏃': 'run',
+    '🤖': 'robot',
+    '🐿': 'paw',
+    '🐿️': 'paw',
+    '📣': 'megaphone',
+    '👹': 'mask',
+    '👽': 'alien',
+    '👥': 'users',
+    '🎲': 'dice',
+    '🎧': 'headphones',
+    '🧠': 'brain',
+    '🎡': 'wheel',
+    '⚙': 'gear'
+}
+var BB_ICON_CHOICES = ['🔊', '🔥', '😂', '🎵', '🎮', '⚡', '💀', '⭐']
+function bbIcon(e, t, n) {
+    var r = BB_EMOJI_ICON[String(e == null ? '' : e).trim()] || 'music';
+    return (0,
+    I.jsx)(`svg`, {
+        viewBox: `0 0 24 24`,
+        width: t || 16,
+        height: t || 16,
+        fill: `none`,
+        stroke: `currentColor`,
+        strokeWidth: 2,
+        strokeLinecap: `round`,
+        strokeLinejoin: `round`,
+        className: n || `inline-block shrink-0`,
+        'aria-hidden': `true`,
+        dangerouslySetInnerHTML: {
+            __html: BB_ICON_PATHS[r] || BB_ICON_PATHS.music
+        }
+    })
+}
+
 g.createRoot(document.getElementById(`root`)).render((0,
 I.jsx)(YD, {}));

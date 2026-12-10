@@ -167,6 +167,11 @@
     return isOwner(user);
   }
 
+  /* The Tab Cloak & Panic tools are owner-only, and only for these two accounts. */
+  function canUseTabCloak(user) {
+    return !!user && (user.id === 'bb-abraham' || user.id === 'bb-jayden');
+  }
+
   /* Point the app's SDK auth at this local session. */
   function install(auth) {
     if (!auth || auth.__bbLocalAuth) return;
@@ -402,7 +407,8 @@
     button.type = 'button';
     button.id = 'bb-admin-launch';
     button.className = 'bb-admin-launch';
-    button.innerHTML = '<span aria-hidden="true">⚙</span> Admin';
+    button.innerHTML =
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg> Admin';
     button.title = 'Manage accounts';
     button.addEventListener('click', openAdminPanel);
     document.body.appendChild(button);
@@ -419,7 +425,8 @@
     accounts: accounts,
     isOwner: isOwner,
     canModifySounds: canModifySounds,
-    canManageAds: canManageAds
+    canManageAds: canManageAds,
+    canUseTabCloak: canUseTabCloak
   };
 
   window.__bbAdmin = {
